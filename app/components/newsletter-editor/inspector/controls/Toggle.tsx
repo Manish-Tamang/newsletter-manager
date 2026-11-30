@@ -13,9 +13,8 @@ export function Toggle({
 }) {
   return (
     <label className="nl-toggle-row">
-      <span className="nl-toggle-copy">
-        <span className="nl-field-label">{label}</span>
-        {hint ? <span className="nl-field-hint">{hint}</span> : null}
+      <span className="nl-field-label" title={hint}>
+        {label}
       </span>
       <button
         type="button"
