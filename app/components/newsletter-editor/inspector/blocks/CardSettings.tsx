@@ -1,8 +1,9 @@
 "use client"
 
-import type { CardData } from "../../core/types"
+import { Scan } from "lucide-react"
+import { CARD_DEFAULT_RADIUS, CARD_PLACEHOLDERS, type CardData, type CardPlaceholder } from "../../core/types"
 import { BUTTON_PALETTE } from "./ButtonSettings"
-import { ColorField, Field, Section, Segmented, TextField } from "../controls"
+import { ColorField, Field, NumberField, Section, Segmented, TextField, ImageUploadField, FontField } from "../controls"
 import type { BlockSettingsProps } from "./types"
 
 export function CardSettings({ block, onUpdate, theme }: BlockSettingsProps<CardData>) {
@@ -10,16 +11,31 @@ export function CardSettings({ block, onUpdate, theme }: BlockSettingsProps<Card
   return (
     <>
       <Section title="Media">
-        <TextField
-          label="Image URL"
-          type="url"
-          value={data.imageUrl}
-          placeholder="https://"
-          onChange={(imageUrl) => onUpdate({ imageUrl: imageUrl.trim() }, { typing: true })}
-        />
+        <ImageUploadField value={data.imageUrl} alt={data.imageAlt} onChange={(imageUrl) => onUpdate({ imageUrl })} />
         {data.imageUrl ? (
           <TextField label="Alt text" value={data.imageAlt} onChange={(imageAlt) => onUpdate({ imageAlt }, { typing: true })} />
-        ) : null}
+        ) : (
+          <Field label="Placeholder">
+            <Segmented
+              value={data.placeholder ?? "iris"}
+              onChange={(placeholder) => onUpdate({ placeholder })}
+              options={(Object.keys(CARD_PLACEHOLDERS) as CardPlaceholder[]).map((id) => ({
+                value: id,
+                label: CARD_PLACEHOLDERS[id].label,
+              }))}
+            />
+          </Field>
+        )}
+      </Section>
+      <Section title="Style">
+        <NumberField
+          label="Corner radius"
+          icon={<Scan />}
+          value={data.radius ?? CARD_DEFAULT_RADIUS}
+          min={0}
+          max={24}
+          onChange={(radius) => onUpdate({ radius })}
+        />
       </Section>
       <Section title="Button">
         <TextField
@@ -45,6 +61,9 @@ export function CardSettings({ block, onUpdate, theme }: BlockSettingsProps<Card
           onChange={(buttonColor) => onUpdate({ buttonColor })}
           presets={Array.from(new Set([theme.accentColor, ...BUTTON_PALETTE]))}
         />
+      </Section>
+      <Section title="Typography">
+        <FontField value={data.font} theme={theme} onChange={(font) => onUpdate({ font })} />
       </Section>
     </>
   )
