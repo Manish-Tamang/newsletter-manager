@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import SketchFilters from '../components/ui/SketchFilters.astro';
 
 interface Props {
   title?: string;
@@ -10,11 +9,11 @@ interface Props {
 }
 
 const {
-  title = "Gaida",
-  description = "Gaida is a newsletter workspace for campaigns, subscribers, and emails that stay aligned."
+  title = "Patra",
+  description = "Patra is a newsletter workspace for campaigns, subscribers, and emails that stay aligned."
 } = Astro.props;
 
-const pageTitle = title === "Gaida" ? "Gaida · Write emails that look finished" : `${title} · Gaida`;
+const pageTitle = title === "Patra" ? "Patra · Write emails that look finished" : `${title} · Patra`;
 ---
 
 <!doctype html>
@@ -28,14 +27,21 @@ const pageTitle = title === "Gaida" ? "Gaida · Write emails that look finished"
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta name="theme-color" content="#fdfaed" />
+    <meta name="theme-color" content="#a6e1fd" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="flex min-h-screen flex-col bg-white font-sans text-ink antialiased">
-    <SketchFilters />
-    <SiteHeader />
-    <main class="flex-1">
-      <slot />
-    </main>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-ink">
+    <div class="relative">
+      <SiteHeader />
+      <main>
+        <slot />
+      </main>
+    </div>
     <SiteFooter />
   </body>
 </html>
