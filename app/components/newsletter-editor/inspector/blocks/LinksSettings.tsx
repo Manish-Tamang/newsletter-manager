@@ -1,10 +1,10 @@
 "use client"
 
 import { generateBlockId, type LinksData } from "../../core/types"
-import { AlignField, Section, TextField } from "../controls"
+import { AlignField, Section, TextField, FontField } from "../controls"
 import type { BlockSettingsProps } from "./types"
 
-export function LinksSettings({ block, onUpdate }: BlockSettingsProps<LinksData>) {
+export function LinksSettings({ block, onUpdate, theme }: BlockSettingsProps<LinksData>) {
   const data = block.data
 
   const updateItem = (id: string, patch: Partial<LinksData["items"][number]>) => {
@@ -49,6 +49,9 @@ export function LinksSettings({ block, onUpdate }: BlockSettingsProps<LinksData>
           </div>
         ))}
         <AlignField value={data.alignment} onChange={(alignment) => onUpdate({ alignment })} />
+      </Section>
+      <Section title="Typography">
+        <FontField value={data.font} theme={theme} onChange={(font) => onUpdate({ font })} />
       </Section>
     </>
   )
