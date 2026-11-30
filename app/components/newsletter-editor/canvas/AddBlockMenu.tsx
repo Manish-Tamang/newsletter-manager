@@ -1,10 +1,10 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react"
 import { createPortal } from "react-dom"
 import { Plus } from "lucide-react"
 import { BLOCK_CATEGORIES, BLOCK_META, BLOCK_ORDER, type BlockType } from "../core/types"
-import { BLOCK_ICONS } from "../blocks/icons"
+import { BlockIcon } from "../blocks/icons"
 
 export function AddBlockMenu({
   onAdd,
@@ -14,7 +14,7 @@ export function AddBlockMenu({
   alwaysVisible?: boolean
 }) {
   const [open, setOpen] = useState(false)
-  const [coords, setCoords] = useState({ top: 0, left: 0 })
+  const [placement, setPlacement] = useState<CSSProperties>({ top: 0, left: 0 })
   const buttonRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
 
@@ -36,14 +36,40 @@ export function AddBlockMenu({
     }
   }, [open])
 
-  const toggle = () => {
+  const place = useCallback(() => {
     const rect = buttonRef.current?.getBoundingClientRect()
-    if (rect) {
-      const width = 360
-      const left = Math.min(Math.max(12, rect.left + rect.width / 2 - width / 2), window.innerWidth - width - 12)
-      const top = rect.bottom + 8
-      setCoords({ top, left })
+    if (!rect) return
+    const width = 360
+    const gap = 8
+    const edge = 12
+    const preferred = 420
+    const left = Math.min(Math.max(edge, rect.left + rect.width / 2 - width / 2), window.innerWidth - width - edge)
+    const spaceBelow = window.innerHeight - rect.bottom - gap - edge
+    const spaceAbove = rect.top - gap - edge
+    if (spaceBelow >= Math.min(preferred, 280) || spaceBelow >= spaceAbove) {
+      setPlacement({ left, top: rect.bottom + gap, maxHeight: Math.max(160, Math.min(preferred, spaceBelow)) })
+    } else {
+      setPlacement({
+        left,
+        bottom: window.innerHeight - rect.top + gap,
+        maxHeight: Math.max(160, Math.min(preferred, spaceAbove)),
+      })
     }
+  }, [])
+
+  useEffect(() => {
+    if (!open) return
+    const onMove = () => place()
+    window.addEventListener("resize", onMove)
+    window.addEventListener("scroll", onMove, true)
+    return () => {
+      window.removeEventListener("resize", onMove)
+      window.removeEventListener("scroll", onMove, true)
+    }
+  }, [open, place])
+
+  const toggle = () => {
+    if (!open) place()
     setOpen((value) => !value)
   }
 
@@ -65,7 +91,7 @@ export function AddBlockMenu({
             <div
               ref={menuRef}
               className="nl-add-menu nl-add-menu-fixed"
-              style={{ top: coords.top, left: coords.left, width: 360 }}
+              style={{ ...placement, width: 360 }}
             >
               {BLOCK_CATEGORIES.map((category) => {
                 const items = BLOCK_ORDER.filter((type) => BLOCK_META[type].category === category.id)
@@ -74,7 +100,6 @@ export function AddBlockMenu({
                     <p>{category.label}</p>
                     <div className="nl-add-menu-grid">
                       {items.map((type) => {
-                        const Icon = BLOCK_ICONS[type]
                         return (
                           <button
                             key={type}
@@ -85,7 +110,7 @@ export function AddBlockMenu({
                               setOpen(false)
                             }}
                           >
-                            <Icon size={16} />
+                            <BlockIcon type={type} size="lg" />
                             {BLOCK_META[type].label}
                           </button>
                         )
