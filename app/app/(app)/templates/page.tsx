@@ -2,7 +2,8 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, FileText } from "lucide-react"
+import { EmptyState, Meta, Page, PageFooter, PageHeader, PageSkeleton, Section } from "@/components/layout/page"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useTemplates, Template } from "@/hooks/use-templates"
@@ -42,117 +43,116 @@ export default function TemplatesPage() {
 
   const categories = ["All", ...Array.from(new Set(templates.map(t => t.category))).sort()]
 
-  if (loading) {
-    return <TemplatesLoading />
-  }
+  if (loading) return <PageSkeleton stats={2} rows={3} />
 
   return (
-    <div className="max-w-4xl mx-auto space-y-16 py-8 px-6">
-      {/* Header */}
-      <div className="space-y-4">
-        <h1 className="text-4xl font-medium tracking-tight">Email Templates</h1>
-        <p className="text-lg text-gray-600 max-w-2xl">
-          Create beautiful, responsive email templates that engage your subscribers. Choose from our collection or build
-          your own custom designs.
-        </p>
-
-        <div className="flex items-center gap-4 pt-4">
-          <Button asChild className="bg-black text-white hover:bg-gray-800 rounded-full px-6">
-            <Link href="/templates/new">
-              New Template
-              <ArrowUpRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span className="text-sm text-gray-600">{templates.length} templates available</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Categories */}
-      <div className="space-y-8">
-        <h2 className="text-sm font-medium text-gray-400 uppercase tracking-wider">CATEGORIES</h2>
-
-        <div className="flex gap-2">
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setCategoryFilter(category === "All" ? "all" : category)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                (category === "All" && categoryFilter === "all") || category === categoryFilter 
-                  ? "bg-black text-white" 
-                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Templates Grid */}
-      <div className="space-y-8">
-        <h2 className="text-sm font-medium text-gray-400 uppercase tracking-wider">ALL TEMPLATES</h2>
-
-        {templates.length === 0 && !loading && (
-          <div className="text-center py-12">
-            <div className="text-gray-500 mb-4">No templates yet</div>
-            <Button asChild className="bg-black text-white hover:bg-gray-800 rounded-full px-6">
+    <Page>
+      <PageHeader
+        title="Templates"
+        description="Reusable email designs. Start from one when you write a campaign."
+        actions={
+          <>
+            <Button asChild>
               <Link href="/templates/new">
-                Create Your First Template
-                <ArrowUpRight className="ml-2 h-4 w-4" />
+                New template
+                <ArrowUpRight />
               </Link>
             </Button>
-          </div>
+            <Meta>{templates.length} templates available</Meta>
+          </>
+        }
+      />
+
+      {error && (
+        <Alert variant="destructive">
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      )}
+
+      <Section
+        label="All templates"
+        aside={
+          categories.length > 1 && (
+            <div className="inline-flex h-8 items-center rounded-lg bg-neutral-100 p-0.5">
+              {categories.map((category) => {
+                const active = (category === "All" && categoryFilter === "all") || category === categoryFilter
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setCategoryFilter(category === "All" ? "all" : category)}
+                    className={`h-7 rounded-md px-3 text-meta font-medium transition-all ${
+                      active ? "bg-white text-black shadow-pill" : "text-neutral-500 hover:text-black"
+                    }`}
+                  >
+                    {category}
+                  </button>
+                )
+              })}
+            </div>
+          )
+        }
+      >
+        {templates.length === 0 && (
+          <EmptyState
+            icon={FileText}
+            title="No templates yet"
+            description="Design one once and reuse it for every campaign."
+            action={
+              <Button asChild size="sm">
+                <Link href="/templates/new">
+                  Create your first template
+                  <ArrowUpRight />
+                </Link>
+              </Button>
+            }
+          />
         )}
 
         {templates.length > 0 && filteredTemplates.length === 0 && (
-          <div className="text-center py-12">
-            <div className="text-gray-500 mb-4">No templates found</div>
-            <div className="flex gap-2 justify-center">
-              <Button variant="outline" onClick={() => setSearchTerm("")}>
-                Clear Search
-              </Button>
-              <Button variant="outline" onClick={() => setCategoryFilter("all")}>
-                Clear Filters
-              </Button>
-            </div>
-          </div>
+          <EmptyState
+            title="No templates found"
+            action={
+              <div className="flex justify-center gap-2">
+                <Button variant="outline" size="sm" onClick={() => setSearchTerm("")}>
+                  Clear search
+                </Button>
+                <Button variant="outline" size="sm" onClick={() => setCategoryFilter("all")}>
+                  Clear filters
+                </Button>
+              </div>
+            }
+          />
         )}
 
         {filteredTemplates.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {filteredTemplates.map((template) => (
-              <div key={template.id} className="space-y-4">
-                {/* Template Preview */}
-                <div className="aspect-[4/3] bg-gray-100 rounded-lg overflow-hidden">
+              <div key={template.id} className="overflow-hidden rounded-xl border border-black/10">
+                <div className="aspect-[4/3] overflow-hidden border-b border-black/[0.06] bg-neutral-50">
                   {template.previewImage ? (
-                    <img
-                      src={template.previewImage}
-                      alt={template.name}
-                      className="w-full h-full object-cover"
-                    />
+                    <img src={template.previewImage} alt={template.name} className="h-full w-full object-cover" />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center">
-                      <div className="text-gray-400 text-sm">No preview</div>
+                    <div className="flex h-full w-full items-center justify-center text-meta text-neutral-400">
+                      No preview
                     </div>
                   )}
                 </div>
 
-                {/* Template Info */}
-                <div className="space-y-3">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-lg font-medium">{template.name}</h3>
-                      <span className="px-2 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">
+                <div className="space-y-3 p-4">
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="truncate text-body font-medium text-black">{template.name}</h3>
+                      <span className="shrink-0 rounded-md bg-neutral-100 px-2 py-0.5 text-caption font-medium leading-4 text-neutral-700">
                         {template.category}
                       </span>
                     </div>
-                    <p className="text-gray-600 text-sm leading-relaxed">{template.description}</p>
+                    {template.description && (
+                      <p className="line-clamp-2 text-meta text-neutral-500">{template.description}</p>
+                    )}
                   </div>
 
-                  <div className="flex items-center justify-between text-xs text-gray-500">
+                  <div className="flex items-center justify-between text-caption text-neutral-400">
                     <span>
                       Modified{" "}
                       {new Date(template.updatedAt || template.createdAt).toLocaleDateString("en-US", {
@@ -164,20 +164,11 @@ export default function TemplatesPage() {
                   </div>
 
                   <div className="flex gap-2">
-                    <Button 
-                      variant="outline" 
-                      size="sm"
-                      className="flex-1 bg-transparent text-xs"
-                      onClick={() => handleEdit(template)}
-                    >
+                    <Button variant="outline" size="sm" className="flex-1" onClick={() => handleEdit(template)}>
                       Edit
                     </Button>
-                    <Button 
-                      size="sm"
-                      className="flex-1 bg-black text-white hover:bg-gray-800 text-xs"
-                      onClick={() => handleUseTemplate(template)}
-                    >
-                      Use Template
+                    <Button size="sm" className="flex-1" onClick={() => handleUseTemplate(template)}>
+                      Use template
                     </Button>
                   </div>
                 </div>
@@ -185,94 +176,9 @@ export default function TemplatesPage() {
             ))}
           </div>
         )}
-      </div>
+      </Section>
 
-      {/* Footer */}
-      <div className="pt-8 border-t border-gray-100">
-        <div className="text-sm text-gray-500">
-          Last updated:{" "}
-          {new Date().toLocaleTimeString("en-US", {
-            hour: "2-digit",
-            minute: "2-digit",
-            timeZoneName: "short",
-          })}
-        </div>
-      </div>
-
-      {error && (
-        <Alert variant="destructive">
-          <AlertDescription>
-            {error}
-          </AlertDescription>
-        </Alert>
-      )}
-    </div>
-  )
-}
-
-// Loading component
-function TemplatesLoading() {
-  return (
-    <div className="max-w-4xl mx-auto space-y-16 py-8 px-6">
-      {/* Header */}
-      <div className="space-y-4">
-        <div className="h-10 bg-gray-200 rounded w-80"></div>
-        <div className="h-6 bg-gray-200 rounded w-96"></div>
-        <div className="flex items-center gap-4 pt-4">
-          <div className="h-10 bg-gray-200 rounded-full w-32"></div>
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 bg-gray-200 rounded-full"></div>
-            <div className="h-4 bg-gray-200 rounded w-32"></div>
-          </div>
-        </div>
-      </div>
-
-      {/* Categories */}
-      <div className="space-y-8">
-        <div className="h-4 bg-gray-200 rounded w-24"></div>
-        <div className="flex gap-2">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="h-8 bg-gray-200 rounded-full w-20"></div>
-          ))}
-        </div>
-      </div>
-
-      {/* Templates Grid */}
-      <div className="space-y-8">
-        <div className="h-4 bg-gray-200 rounded w-28"></div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="space-y-4">
-              <div className="aspect-[4/3] bg-gray-200 rounded-lg flex items-center justify-center">
-                <div className="w-8 h-8 bg-gray-300 rounded"></div>
-              </div>
-              <div className="space-y-3">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <div className="h-5 bg-gray-200 rounded w-32"></div>
-                    <div className="h-5 bg-gray-200 rounded w-20"></div>
-                  </div>
-                  <div className="h-3 bg-gray-200 rounded w-full"></div>
-                  <div className="h-3 bg-gray-200 rounded w-3/4"></div>
-                </div>
-                <div className="flex items-center justify-between">
-                  <div className="h-3 bg-gray-200 rounded w-24"></div>
-                  <div className="h-3 bg-gray-200 rounded w-20"></div>
-                </div>
-                <div className="flex gap-2">
-                  <div className="h-8 bg-gray-200 rounded flex-1"></div>
-                  <div className="h-8 bg-gray-200 rounded flex-1"></div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Footer */}
-      <div className="pt-8 border-t border-gray-100">
-        <div className="h-4 bg-gray-200 rounded w-32"></div>
-      </div>
-    </div>
+      <PageFooter />
+    </Page>
   )
 }
