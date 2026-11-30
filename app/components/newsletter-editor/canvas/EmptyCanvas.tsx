@@ -2,7 +2,7 @@
 
 import { FilePlus2, Mail } from "lucide-react"
 import { BLOCK_META, type BlockType } from "../core/types"
-import { BLOCK_ICONS } from "../blocks/icons"
+import { BlockIcon } from "../blocks/icons"
 import { PRESET_LIST, type PresetId } from "../core/presets"
 import { AddBlockMenu } from "./AddBlockMenu"
 
@@ -24,10 +24,9 @@ export function EmptyCanvas({
       <p>Add blocks yourself, or drop in a layout. Everything shares the same type, color, and alignment.</p>
       <div className="nl-empty-starters">
         {STARTERS.map((type) => {
-          const Icon = BLOCK_ICONS[type]
           return (
             <button key={type} type="button" className="nl-starter-chip" onClick={() => onAdd(type)}>
-              <Icon size={14} />
+              <BlockIcon type={type} size="sm" />
               {BLOCK_META[type].label}
             </button>
           )
