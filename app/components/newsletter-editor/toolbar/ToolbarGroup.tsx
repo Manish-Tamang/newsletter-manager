@@ -10,9 +10,8 @@ export function ToolbarGroup({
   children: ReactNode
 }) {
   return (
-    <div className="nl-toolbar-group">
-      {label ? <span className="nl-toolbar-group-label">{label}</span> : null}
-      <div className="nl-toolbar-group-btns">{children}</div>
+    <div className="nl-toolbar-group" role="group" aria-label={label}>
+      {children}
     </div>
   )
 }
