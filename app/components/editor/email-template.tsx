@@ -14,13 +14,13 @@ export function EmailTemplate({ subject, content, fromEmail = "newsletter@manish
       <div className="border-b border-gray-100 p-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-semibold text-gray-900">{subject}</h1>
-            <p className="text-sm text-gray-500 mt-1">
+            <h1 className="text-title font-medium text-black">{subject}</h1>
+            <p className="text-meta text-neutral-500 mt-1">
               from {fromEmail}
               {replyTo && ` • reply to ${replyTo}`}
             </p>
           </div>
-          <div className="text-xs text-gray-400">
+          <div className="text-caption text-gray-400">
             {new Date().toLocaleDateString('en-US', {
               weekday: 'long',
               year: 'numeric',
@@ -41,7 +41,7 @@ export function EmailTemplate({ subject, content, fromEmail = "newsletter@manish
 
       {/* Email Footer */}
       <div className="border-t border-gray-100 p-6 bg-gray-50">
-        <div className="text-center text-sm text-gray-500">
+        <div className="text-center text-meta text-neutral-500">
           <p>© 2024 Newsletter App. All rights reserved.</p>
           <p className="mt-1">
             <a href="#" className="text-blue-600 hover:underline">
@@ -62,13 +62,13 @@ export function EmailPreview({ subject, content, fromEmail = "newsletter@manisht
   return (
     <div className="border border-gray-200 rounded-lg bg-white">
       <div className="border-b border-gray-100 p-4">
-        <div className="font-medium text-gray-900">{subject || "Email Subject"}</div>
-        <div className="text-gray-500 text-xs mt-1">from {fromEmail}</div>
+        <div className="font-medium text-black">{subject || "Email Subject"}</div>
+        <div className="text-gray-500 text-caption mt-1">from {fromEmail}</div>
       </div>
       <div className="p-4">
         {content ? (
           <div
-            className="prose prose-sm max-w-none text-gray-900"
+            className="prose prose-sm max-w-none text-black"
             dangerouslySetInnerHTML={{ __html: content }}
           />
         ) : (
