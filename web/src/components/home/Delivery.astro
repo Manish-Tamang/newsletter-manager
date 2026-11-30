@@ -1,0 +1,81 @@
+---
+const cards = [
+  {
+    title: "Table-based HTML",
+    body: "The export is built from tables and inline styles, the way inbox clients expect.",
+    art: "html",
+  },
+  {
+    title: "Sent through Resend",
+    body: "Test sends and campaigns go out through your Resend account and domain.",
+    art: "send",
+  },
+  {
+    title: "Fonts with fallbacks",
+    body: "Geist loads where the client allows it and falls back to system fonts where it does not.",
+    art: "font",
+  },
+  {
+    title: "Hidden stays hidden",
+    body: "Layers you hide in the editor are left out of the email that goes out.",
+    art: "hide",
+  },
+];
+---
+
+<section id="delivery" class="frame scroll-mt-6 border-t border-hairline">
+  <div class="px-6 pt-24 text-center md:pt-28">
+    <a href="/product" class="eyebrow-link">
+      Delivery
+      <svg class="size-3" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </a>
+    <h2 class="headline mx-auto mt-5 max-w-[22ch] text-[34px] md:text-[44px]">HTML the inbox can actually render.</h2>
+    <p class="lede mx-auto mt-5 max-w-[40rem]">
+      What you see on the canvas is what lands in Gmail, Outlook and Apple Mail. No surprises after you press send.
+    </p>
+  </div>
+
+  <div class="grid gap-6 px-6 pb-28 pt-16 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      cards.map((card) => (
+        <article>
+          <div class="relative grid aspect-[5/4] place-items-center overflow-hidden rounded-[var(--radius-card)] border border-black/[0.06] bg-neutral-50">
+            {card.art === "html" && (
+              <pre class="w-[78%] rounded-lg bg-white p-3 text-left font-mono text-[10px] leading-[1.6] text-neutral-500 shadow-sm ring-1 ring-black/5">
+<span class="text-sky-600">&lt;table</span> role="presentation"<span class="text-sky-600">&gt;</span>
+  <span class="text-sky-600">&lt;tr&gt;&lt;td</span> style="padding:24px"<span class="text-sky-600">&gt;</span>
+    Hello there,
+  <span class="text-sky-600">&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="text-sky-600">&lt;/table&gt;</span></pre>
+            )}
+            {card.art === "send" && (
+              <div class="w-[78%] rounded-lg bg-white p-3 text-left shadow-sm ring-1 ring-black/5">
+                <p class="text-[11px] text-neutral-500">To</p>
+                <p class="text-[12px] text-ink">7 subscribers</p>
+                <p class="mt-2 text-[11px] text-neutral-500">Subject</p>
+                <p class="text-[12px] text-ink">This month at Patra</p>
+                <span class="mt-3 inline-flex h-6 items-center rounded-md bg-ink px-2.5 text-[11px] font-medium text-white">Send</span>
+              </div>
+            )}
+            {card.art === "font" && (
+              <div class="text-center">
+                <p class="text-[56px] font-medium leading-none tracking-[-0.05em] text-ink">Aa</p>
+                <p class="mt-3 font-mono text-[11px] text-neutral-500">Geist → system-ui</p>
+              </div>
+            )}
+            {card.art === "hide" && (
+              <div class="w-[78%] space-y-1.5 rounded-lg bg-white p-2 shadow-sm ring-1 ring-black/5">
+                <div class="flex h-7 items-center gap-2 rounded-md px-2 text-[12px] text-ink"><span class="size-3.5 rounded-[3px] bg-sky-100" />Heading</div>
+                <div class="flex h-7 items-center gap-2 rounded-md px-2 text-[12px] text-ink/35"><span class="size-3.5 rounded-[3px] bg-orange-100" />Draft note<svg class="ml-auto size-3.5 text-ink/50" viewBox="0 0 16 16" fill="none"><path d="M2 8s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4Z" stroke="currentColor" stroke-width="1.3" /><path d="m3 13 10-10" stroke="currentColor" stroke-width="1.3" /></svg></div>
+                <div class="flex h-7 items-center gap-2 rounded-md px-2 text-[12px] text-ink"><span class="size-3.5 rounded-[3px] bg-sky-100" />Button</div>
+              </div>
+            )}
+          </div>
+          <p class="mt-5 px-4 text-[15px] leading-6 tracking-[-0.01em] text-neutral-500">
+            <span class="font-medium text-ink">{card.title}</span>{" "}{card.body}
+          </p>
+        </article>
+      ))
+    }
+  </div>
+</section>
