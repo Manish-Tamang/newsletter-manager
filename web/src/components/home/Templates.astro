@@ -1,0 +1,55 @@
+---
+import { appBaseUrl, presets } from "../../data/site";
+
+const points = [
+  { title: "Five layouts in the box", body: "Simple letter, security alert, sign-in code, product update and renewal notice." },
+  { title: "Your own templates", body: "Save any email as a template and reuse it for the next send." },
+  { title: "Same spacing every time", body: "Swap the words. The gutter, type and colors stay where they were." },
+];
+---
+
+<section id="templates" class="frame scroll-mt-6 border-t border-hairline">
+  <div class="grid md:grid-cols-[1fr_1.05fr]">
+    <div class="px-6 py-20 md:px-16 md:py-24">
+      <h2 class="headline text-[30px] md:text-[32px]">
+        Templates
+        <span class="block text-neutral-400">Start from a letter that already works.</span>
+      </h2>
+      <a href={`${appBaseUrl}/templates`} class="btn-soft mt-7">Browse templates</a>
+
+      <dl class="mt-16 space-y-7">
+        {
+          points.map((point) => (
+            <div>
+              <dt class="text-[15px] font-medium tracking-[-0.01em] text-ink">{point.title}</dt>
+              <dd class="mt-1 text-[15px] leading-6 text-neutral-500">{point.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="night relative flex min-h-[420px] items-center justify-center overflow-hidden px-6 py-16">
+      <div class="grid w-full max-w-[440px] grid-cols-2 gap-4">
+        {
+          presets.slice(0, 4).map((preset, index) => (
+            <div class:list={["rounded-xl bg-white/[0.06] p-2 ring-1 ring-inset ring-white/10", index % 2 === 1 ? "translate-y-6" : ""]}>
+              <div class="flex aspect-[5/4] flex-col gap-1.5 overflow-hidden rounded-lg bg-white p-3">
+                {preset.id === "security" && <span class="-mx-3 -mt-3 mb-1 h-1 shrink-0 bg-sky-500" />}
+                <span class="size-3 shrink-0 rounded-[3px] bg-neutral-900" />
+                <span class="mt-1 h-2 w-3/4 shrink-0 rounded-full bg-neutral-800" />
+                <span class="h-1.5 w-full shrink-0 rounded-full bg-neutral-200" />
+                <span class="h-1.5 w-5/6 shrink-0 rounded-full bg-neutral-200" />
+                {preset.id === "product" && <span class="my-0.5 h-7 shrink-0 rounded-[4px] bg-gradient-to-br from-sky-100 via-indigo-50 to-fuchsia-100" />}
+                {preset.id === "code" && <span class="my-0.5 grid h-7 shrink-0 place-items-center rounded-[4px] bg-neutral-100 font-mono text-[10px] tracking-[0.2em] text-neutral-700">482913</span>}
+                {(preset.id === "basic" || preset.id === "security") && <span class="h-1.5 w-2/3 shrink-0 rounded-full bg-neutral-200" />}
+                <span class="mt-auto h-3.5 w-12 shrink-0 rounded-full bg-neutral-900" />
+              </div>
+              <p class="mt-2 px-1 text-[12px] text-white/70">{preset.name}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
