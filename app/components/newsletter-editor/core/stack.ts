@@ -56,7 +56,7 @@ export function withThemeDefaults(type: BlockType, data: BlockData, theme: Email
     return { ...next, color: theme.accentColor } as BlockData
   }
   if (type === "list" && "markerColor" in next) {
-    return { ...next, markerColor: theme.linkColor } as BlockData
+    return { ...next, markerColor: theme.mutedColor } as BlockData
   }
   if (type === "logo" && "ruleColor" in next) {
     return { ...next, ruleColor: theme.accentColor } as BlockData
