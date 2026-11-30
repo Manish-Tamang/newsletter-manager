@@ -43,6 +43,23 @@ export function updateBlockData(state: EditorState, id: string, patch: Partial<B
   return changed ? { ...state, blocks } : state
 }
 
+export function setBlockFlags(
+  state: EditorState,
+  id: string,
+  flags: Partial<Pick<NewsletterBlock, "locked" | "hidden">>
+): EditorState {
+  let changed = false
+  const blocks = state.blocks.map((block) => {
+    if (block.id !== id) return block
+    changed = true
+    const next: NewsletterBlock = { ...block, ...flags }
+    if (!next.locked) delete next.locked
+    if (!next.hidden) delete next.hidden
+    return next
+  })
+  return changed ? { ...state, blocks } : state
+}
+
 export function removeBlock(state: EditorState, id: string): EditorState {
   const blocks = state.blocks.filter((block) => block.id !== id)
   return blocks.length === state.blocks.length ? state : { ...state, blocks }
@@ -53,8 +70,8 @@ export function duplicateBlock(state: EditorState, id: string): { state: EditorS
   if (index === -1) return { state, block: null }
   const source = state.blocks[index]
   const clone: NewsletterBlock = {
-    ...source,
     id: generateBlockId(),
+    type: source.type,
     data: cloneData(source.data),
   }
   const blocks = [...state.blocks.slice(0, index + 1), clone, ...state.blocks.slice(index + 1)]
