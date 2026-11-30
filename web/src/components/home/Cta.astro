@@ -1,0 +1,25 @@
+---
+import { appUrl } from "../../data/site";
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+const { title = "Your next letter starts on a blank page.", subtitle = "Open Patra today." } = Astro.props;
+---
+
+<section class="mx-auto w-full max-w-[1248px] px-3 md:px-0">
+  <div class="glow overflow-hidden rounded-[var(--radius-panel)]">
+    <div class="relative z-10 flex min-h-[420px] flex-col items-center justify-center px-6 py-24 text-center">
+      <h2 class="headline max-w-[28ch] text-[34px] md:text-[44px]">
+        {title}
+        <span class="block">{subtitle}</span>
+      </h2>
+      <a href={appUrl} class="btn-ink mt-9">
+        Open the app
+        <svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a>
+    </div>
+  </div>
+</section>
