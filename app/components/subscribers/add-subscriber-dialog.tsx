@@ -59,8 +59,8 @@ export function AddSubscriberDialog({ isOpen, onOpenChange, onAddSubscriber, isL
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>
         <Button>
-          <Plus className="mr-2 h-4 w-4" />
-          Add Subscriber
+          <Plus />
+          Add subscriber
         </Button>
       </DialogTrigger>
       <DialogContent>
