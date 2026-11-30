@@ -4,6 +4,7 @@ import type { KeyboardEvent } from "react"
 import type { BlockComponentProps, ListData, ListItem } from "../core/types"
 import { generateBlockId } from "../core/types"
 import { useEditable } from "./useEditable"
+import { resolveTextStyle } from "../core/typography"
 
 function ListItemEditor({
   item,
@@ -36,6 +37,12 @@ function ListItemEditor({
 export function ListBlock({ block, onUpdate }: BlockComponentProps<ListData>) {
   const data = block.data
   const Tag = data.style === "number" ? "ol" : "ul"
+  const look = resolveTextStyle("body", data)
+  const typeVars = {
+    ...(look.lineHeight !== undefined ? { ["--nl-body-line" as string]: String(look.lineHeight) } : null),
+    ...(look.letterSpacing ? { ["--nl-body-tracking" as string]: look.letterSpacing } : null),
+    ...(look.fontWeight ? { ["--nl-body-weight" as string]: String(look.fontWeight) } : null),
+  }
 
   const updateItem = (id: string, content: string) => {
     onUpdate({ items: data.items.map((item) => (item.id === id ? { ...item, content } : item)) }, { typing: true })
@@ -73,7 +80,7 @@ export function ListBlock({ block, onUpdate }: BlockComponentProps<ListData>) {
 
   return (
     <div className="nl-list-block" style={{ textAlign: data.alignment || "left" }}>
-      <Tag style={{ ["--nl-marker" as string]: data.markerColor }}>
+      <Tag style={{ ["--nl-marker" as string]: data.markerColor, ...typeVars }}>
         {data.items.map((item) => (
           <li key={item.id} data-list-item={item.id}>
             <ListItemEditor
