@@ -1,0 +1,134 @@
+---
+const layers = [
+  { name: "Weekly update", tone: "bg-[#d3ebff] text-[#0a7bd1]", locked: true },
+  { name: "Ship config without…", tone: "bg-[#d0efdd] text-[#0f8a49]", selected: true },
+  { name: "Remote config moved…", tone: "bg-[#d3ebff] text-[#0a7bd1]" },
+  { name: "Learn more", tone: "bg-[#d3ebff] text-[#0a7bd1]" },
+  { name: "Unsubscribe", tone: "bg-[#ffdcd2] text-[#d13b18]", hidden: true },
+];
+
+const props = [
+  { label: "Align", value: "Left" },
+  { label: "Padding", value: "40", unit: "px" },
+  { label: "Corners", value: "4", unit: "px" },
+];
+
+const colors = [
+  { label: "Heading", hex: "090B0C" },
+  { label: "Body", hex: "404040" },
+  { label: "Link", hex: "0084CC" },
+];
+
+const scale = [
+  { name: "Heading 1", size: "28", cls: "text-[26px] font-bold tracking-[-0.03em]" },
+  { name: "Heading 2", size: "21", cls: "text-[20px] font-semibold tracking-[-0.02em]" },
+  { name: "Body", size: "15", cls: "text-[15px]" },
+  { name: "Caption", size: "12", cls: "text-[12px] text-neutral-500" },
+];
+
+const captions = [
+  { title: "Layers you can lock", body: "Lock a block so nobody nudges it, or hide it without deleting it. Just like in Figma." },
+  { title: "Settings in one column", body: "Every block shows the same rows: label on the left, value on the right." },
+  { title: "One type scale", body: "Headings, body and captions share sizes, so the canvas and the inbox match." },
+];
+---
+
+<section class="frame border-t border-hairline">
+  <div class="px-6 pt-24 md:px-36 md:pt-28">
+    <a href="/#editor" class="eyebrow-link">
+      Editor
+      <svg class="size-3" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </a>
+    <h2 class="headline mt-5 text-[38px] md:text-[46px]">Design tools, not a form builder.</h2>
+    <p class="lede mt-5 max-w-[44rem]">
+      Patra borrows what works in design apps: a layers list, a settings panel and a shared type scale. It all fits on
+      one screen.
+    </p>
+  </div>
+
+  <div class="grid gap-6 px-6 pb-24 pt-16 md:grid-cols-3">
+    <article>
+      <div class="tint-lime relative aspect-[6/5] overflow-hidden rounded-[var(--radius-card)]">
+        <div class="absolute inset-x-6 top-8 rounded-xl bg-white p-1.5 shadow-[0_12px_40px_-12px_rgb(0_0_0_/_0.25)]">
+          <p class="px-2 pb-1.5 pt-1 text-[11px] font-semibold text-ink">Layers</p>
+          {
+            layers.map((layer) => (
+              <div class:list={["flex h-8 items-center gap-2 rounded-md px-2 text-[12px]", layer.selected ? "bg-sky-50" : ""]}>
+                <span class:list={["size-4 rounded-[4px]", layer.tone]} />
+                <span class:list={["flex-1 truncate", layer.hidden ? "text-ink/35" : "text-ink"]}>{layer.name}</span>
+                {layer.locked && (
+                  <svg class="size-3.5 text-ink/60" viewBox="0 0 16 16" fill="none" aria-label="Locked"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.3" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.3" /></svg>
+                )}
+                {layer.hidden && (
+                  <svg class="size-3.5 text-ink/60" viewBox="0 0 16 16" fill="none" aria-label="Hidden"><path d="M2 8s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4Z" stroke="currentColor" stroke-width="1.3" /><path d="m3 13 10-10" stroke="currentColor" stroke-width="1.3" /></svg>
+                )}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <p class="mt-5 px-4 text-[15px] leading-6 tracking-[-0.01em] text-neutral-500">
+        <span class="font-medium text-ink">{captions[0].title}</span> {captions[0].body}
+      </p>
+    </article>
+
+    <article>
+      <div class="tint-sky relative aspect-[6/5] overflow-hidden rounded-[var(--radius-card)]">
+        <div class="absolute inset-x-8 top-8 rounded-xl bg-white p-4 shadow-[0_12px_40px_-12px_rgb(0_0_0_/_0.25)]">
+          <p class="text-[11px] font-semibold text-ink">Layout</p>
+          <div class="mt-2 space-y-1.5">
+            {
+              props.map((row) => (
+                <div class="grid grid-cols-[64px_1fr] items-center gap-2 text-[11px]">
+                  <span class="text-neutral-500">{row.label}</span>
+                  <span class="flex h-7 items-center justify-between rounded-[5px] bg-neutral-100 px-2 text-ink">
+                    {row.value}
+                    {row.unit && <span class="text-neutral-400">{row.unit}</span>}
+                  </span>
+                </div>
+              ))
+            }
+          </div>
+          <p class="mt-4 text-[11px] font-semibold text-ink">Color</p>
+          <div class="mt-2 space-y-1.5">
+            {
+              colors.map((row) => (
+                <div class="grid grid-cols-[64px_1fr] items-center gap-2 text-[11px]">
+                  <span class="text-neutral-500">{row.label}</span>
+                  <span class="flex h-7 items-center gap-2 rounded-[5px] bg-neutral-100 px-2 text-ink">
+                    <span class="size-3.5 rounded-[3px] ring-1 ring-inset ring-black/10" style={`background:#${row.hex}`} />
+                    {row.hex}
+                  </span>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+      <p class="mt-5 px-4 text-[15px] leading-6 tracking-[-0.01em] text-neutral-500">
+        <span class="font-medium text-ink">{captions[1].title}</span> {captions[1].body}
+      </p>
+    </article>
+
+    <article>
+      <div class="tint-mint relative aspect-[6/5] overflow-hidden rounded-[var(--radius-card)]">
+        <div class="absolute inset-x-8 top-8 overflow-hidden rounded-xl bg-white shadow-[0_12px_40px_-12px_rgb(0_0_0_/_0.25)]">
+          <div class="grid grid-cols-[1fr_auto] border-b border-black/[0.06] bg-neutral-50 px-4 py-2 font-mono text-[11px] text-neutral-500">
+            <span>Style</span><span>px</span>
+          </div>
+          {
+            scale.map((row) => (
+              <div class="grid grid-cols-[1fr_auto] items-baseline gap-3 border-b border-black/[0.05] px-4 py-2.5 last:border-b-0">
+                <span class:list={["truncate leading-tight text-ink", row.cls]}>{row.name}</span>
+                <span class="font-mono text-[11px] text-neutral-400">{row.size}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <p class="mt-5 px-4 text-[15px] leading-6 tracking-[-0.01em] text-neutral-500">
+        <span class="font-medium text-ink">{captions[2].title}</span> {captions[2].body}
+      </p>
+    </article>
+  </div>
+</section>
