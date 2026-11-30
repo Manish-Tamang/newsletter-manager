@@ -1,7 +1,8 @@
 "use client"
 
+import { TYPE } from "../core/typography"
 import type { CSSProperties } from "react"
-import type { BlockComponentProps, CardData } from "../core/types"
+import { CARD_DEFAULT_RADIUS, cardPlaceholderBackground, type BlockComponentProps, type CardData } from "../core/types"
 import { useEditable } from "./useEditable"
 
 export function CardBlock({ block, onUpdate, isSelected }: BlockComponentProps<CardData>) {
@@ -24,17 +25,20 @@ export function CardBlock({ block, onUpdate, isSelected }: BlockComponentProps<C
     marginTop: 12,
     padding: "8px 14px",
     borderRadius: 999,
-    fontSize: 13,
-    fontWeight: 600,
-    lineHeight: 1.2,
+    fontSize: TYPE.buttonSm.size,
+    fontWeight: TYPE.buttonSm.weight,
+    lineHeight: TYPE.buttonSm.line,
+    letterSpacing: TYPE.buttonSm.tracking,
     backgroundColor: data.buttonVariant === "filled" ? data.buttonColor : "transparent",
     color: data.buttonVariant === "filled" ? "#ffffff" : data.buttonColor,
     border: data.buttonVariant === "outline" ? `1px solid ${data.buttonColor}` : "1px solid transparent",
   }
 
+  const radius = data.radius ?? CARD_DEFAULT_RADIUS
+
   return (
     <div className="nl-card-wrap">
-      <div className="nl-split-card">
+      <div className="nl-split-card" style={{ borderRadius: radius }}>
         <div className="nl-split-copy">
           <p ref={title.ref} {...title.props} className="nl-split-title" data-placeholder="Card title" />
           <div ref={body.ref} {...body.props} className="nl-split-body" data-placeholder="One or two lines of context" />
@@ -47,7 +51,11 @@ export function CardBlock({ block, onUpdate, isSelected }: BlockComponentProps<C
           />
         </div>
         <div className="nl-split-media">
-          {data.imageUrl ? <img src={data.imageUrl} alt={data.imageAlt || ""} draggable={false} /> : <div className="nl-split-fallback" />}
+          {data.imageUrl ? (
+            <img src={data.imageUrl} alt={data.imageAlt || ""} draggable={false} style={{ borderRadius: radius }} />
+          ) : (
+            <div className="nl-split-fallback" style={{ borderRadius: radius, background: cardPlaceholderBackground(data.placeholder) }} />
+          )}
         </div>
       </div>
     </div>
