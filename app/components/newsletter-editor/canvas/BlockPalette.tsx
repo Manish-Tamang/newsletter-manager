@@ -1,16 +1,11 @@
 "use client"
 
 import { BLOCK_CATEGORIES, BLOCK_META, BLOCK_ORDER, type BlockType } from "../core/types"
-import { BLOCK_ICONS } from "../blocks/icons"
+import { BlockIcon } from "../blocks/icons"
 
 export function BlockPalette({ onAdd }: { onAdd: (type: BlockType) => void }) {
   return (
-    <aside className="nl-palette">
-      <div className="nl-palette-head">
-        <strong>Blocks</strong>
-        <span>Click to add</span>
-      </div>
-      <div className="nl-palette-body">
+    <div className="nl-palette-body">
         {BLOCK_CATEGORIES.map((category) => {
           const items = BLOCK_ORDER.filter((type) => BLOCK_META[type].category === category.id)
           return (
@@ -18,7 +13,6 @@ export function BlockPalette({ onAdd }: { onAdd: (type: BlockType) => void }) {
               <h4>{category.label}</h4>
               <div className="nl-palette-grid">
                 {items.map((type) => {
-                  const Icon = BLOCK_ICONS[type]
                   const meta = BLOCK_META[type]
                   return (
                     <button
@@ -28,7 +22,7 @@ export function BlockPalette({ onAdd }: { onAdd: (type: BlockType) => void }) {
                       title={meta.description}
                       onClick={() => onAdd(type)}
                     >
-                      <Icon size={15} />
+                      <BlockIcon type={type} size="sm" />
                       <span>{meta.label}</span>
                     </button>
                   )
@@ -37,7 +31,6 @@ export function BlockPalette({ onAdd }: { onAdd: (type: BlockType) => void }) {
             </section>
           )
         })}
-      </div>
-    </aside>
+    </div>
   )
 }
