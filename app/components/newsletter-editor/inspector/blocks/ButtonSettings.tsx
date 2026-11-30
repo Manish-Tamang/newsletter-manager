@@ -1,10 +1,24 @@
 "use client"
 
-import type { ButtonData } from "../../core/types"
-import { AlignField, ColorField, Field, Section, Segmented, TextField } from "../controls"
+import type { ButtonCorners, ButtonData } from "../../core/types"
+import { AlignField, ColorField, Field, FieldRow, Section, Segmented, TextField, FontField } from "../controls"
 import type { BlockSettingsProps } from "./types"
 
-export const BUTTON_PALETTE = ["#111827", "#f6821f", "#f97316", "#3b6fd6", "#2563eb", "#16a34a", "#7c3aed", "#e11d48"]
+export const BUTTON_PALETTE = ["#111827", "#2563eb", "#0ea5e9", "#16a34a", "#7c3aed", "#e11d48", "#f97316", "#71717a"]
+
+const CORNERS: { value: ButtonCorners; title: string; icon: number }[] = [
+  { value: "none", title: "Square", icon: 0 },
+  { value: "small", title: "Small", icon: 2 },
+  { value: "medium", title: "Medium", icon: 4 },
+  { value: "large", title: "Large", icon: 6 },
+  { value: "full", title: "Pill", icon: 12 },
+]
+
+const CORNER_OPTIONS = CORNERS.map((corner) => ({
+  value: corner.value,
+  title: corner.title,
+  label: <span className="nl-corner-icon" style={{ borderTopLeftRadius: corner.icon }} aria-hidden />,
+}))
 
 export function ButtonSettings({ block, onUpdate, theme }: BlockSettingsProps<ButtonData>) {
   const data = block.data
@@ -37,18 +51,43 @@ export function ButtonSettings({ block, onUpdate, theme }: BlockSettingsProps<Bu
             ]}
           />
         </Field>
-        <Field label="Corners">
+        <Field label="Corner radius">
           <Segmented
             value={data.borderRadius}
             onChange={(borderRadius) => onUpdate({ borderRadius })}
-            options={[
-              { value: "none" as const, label: "Square" },
-              { value: "small" as const, label: "Soft" },
-              { value: "full" as const, label: "Pill" },
-            ]}
+            options={CORNER_OPTIONS}
+            ariaLabel="Corner radius"
           />
         </Field>
-        <AlignField value={data.alignment} onChange={(alignment) => onUpdate({ alignment })} />
+        <FieldRow>
+          <Field label="Size">
+            <Segmented
+              value={data.size ?? "medium"}
+              onChange={(size) => onUpdate({ size })}
+              options={[
+                { value: "small" as const, label: "S", title: "Small" },
+                { value: "medium" as const, label: "M", title: "Medium" },
+                { value: "large" as const, label: "L", title: "Large" },
+              ]}
+            />
+          </Field>
+          <Field label="Width">
+            <Segmented
+              value={data.width ?? "auto"}
+              onChange={(width) => onUpdate({ width })}
+              options={[
+                { value: "auto" as const, label: "Fit", title: "Fit to label" },
+                { value: "full" as const, label: "Full", title: "Full width" },
+              ]}
+            />
+          </Field>
+        </FieldRow>
+        {data.width === "full" ? null : (
+          <AlignField value={data.alignment} onChange={(alignment) => onUpdate({ alignment })} />
+        )}
+      </Section>
+      <Section title="Typography">
+        <FontField value={data.font} theme={theme} onChange={(font) => onUpdate({ font })} />
       </Section>
       <Section title="Color">
         <ColorField
