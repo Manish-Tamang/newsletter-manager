@@ -79,7 +79,7 @@ export default function TemplateDetailPage() {
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4" />
-          <p className="text-muted-foreground">Loading template...</p>
+          <p className="text-body text-neutral-500">Loading template...</p>
         </div>
       </div>
     )
@@ -163,8 +163,8 @@ export default function TemplateDetailPage() {
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold tracking-tight">{template.name}</h1>
-              <p className="text-muted-foreground">{template.description}</p>
+              <h1 className="text-display font-medium text-black">{template.name}</h1>
+              <p className="text-body text-neutral-500">{template.description}</p>
             </div>
             <Button onClick={() => setShowEditor(true)}>
               Edit Template
@@ -181,28 +181,28 @@ export default function TemplateDetailPage() {
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">Category:</span>
-                      <span className="text-sm font-medium">{template.category}</span>
+                      <span className="text-meta text-neutral-500">Category:</span>
+                      <span className="text-ui font-medium">{template.category}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">Created:</span>
-                      <span className="text-sm font-medium">
+                      <span className="text-meta text-neutral-500">Created:</span>
+                      <span className="text-ui font-medium">
                         {new Date(template.createdAt).toLocaleDateString()}
                       </span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">Last Modified:</span>
-                      <span className="text-sm font-medium">
+                      <span className="text-meta text-neutral-500">Last Modified:</span>
+                      <span className="text-ui font-medium">
                         {new Date(template.updatedAt).toLocaleDateString()}
                       </span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">Usage:</span>
-                      <span className="text-sm font-medium">{template.usage} times</span>
+                      <span className="text-meta text-neutral-500">Usage:</span>
+                      <span className="text-ui font-medium">{template.usage} times</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">Type:</span>
-                      <span className="text-sm font-medium">
+                      <span className="text-meta text-neutral-500">Type:</span>
+                      <span className="text-ui font-medium">
                         {template.isHtml ? "Raw HTML" : "Rich Text"}
                       </span>
                     </div>
@@ -221,13 +221,13 @@ export default function TemplateDetailPage() {
                 <CardContent>
                   <div className="border border-gray-200 rounded-lg bg-white">
                     <div className="border-b border-gray-100 p-4">
-                      <div className="font-medium text-gray-900">{template.name}</div>
-                      <div className="text-gray-500 text-xs mt-1">from newsletter@manishtamang.com</div>
+                      <div className="font-medium text-black">{template.name}</div>
+                      <div className="text-gray-500 text-caption mt-1">from newsletter@manishtamang.com</div>
                     </div>
                     <div className="p-6">
                       {template.content ? (
                         <div
-                          className="prose prose-lg max-w-none text-gray-900"
+                          className="prose prose-lg max-w-none text-black"
                           dangerouslySetInnerHTML={{ __html: template.content }}
                         />
                       ) : (
