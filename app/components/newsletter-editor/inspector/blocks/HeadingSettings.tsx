@@ -1,26 +1,34 @@
 "use client"
 
 import type { HeadingData } from "../../core/types"
-import { AlignField, ColorField, Field, Section, Segmented } from "../controls"
+import { AlignField, ColorField, Section, SelectField, TypographyFields } from "../controls"
 import type { BlockSettingsProps } from "./types"
 
 export function HeadingSettings({ block, onUpdate, theme }: BlockSettingsProps<HeadingData>) {
   const data = block.data
   return (
     <>
-      <Section title="Style">
-        <Field label="Size">
-          <Segmented
-            value={data.level}
-            onChange={(level) => onUpdate({ level })}
-            options={[
-              { value: 1 as const, label: "Large", title: "28px headline" },
-              { value: 2 as const, label: "Medium", title: "18px section title" },
-              { value: 3 as const, label: "Small", title: "15px subheading" },
-            ]}
-          />
-        </Field>
-        <AlignField value={data.alignment} onChange={(alignment) => onUpdate({ alignment })} />
+      <Section title="Typography">
+        <TypographyFields
+          data={data}
+          theme={theme}
+          onUpdate={onUpdate}
+          size={
+            <SelectField<"1" | "2" | "3">
+              label="Size"
+              value={String(data.level) as "1" | "2" | "3"}
+              onChange={(next) => onUpdate({ level: Number(next) as HeadingData["level"] })}
+              options={[
+                { value: "1", label: "Large · 28" },
+                { value: "2", label: "Medium · 21" },
+                { value: "3", label: "Small · 17" },
+              ]}
+            />
+          }
+        />
+      </Section>
+      <Section title="Layout">
+        <AlignField label="Alignment" value={data.alignment} onChange={(alignment) => onUpdate({ alignment })} />
       </Section>
       <Section title="Color">
         <ColorField
