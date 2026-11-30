@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Page, PageHeader, Section } from "@/components/layout/page"
 import { Input } from "@/components/ui/input"
 import { Search, MoreHorizontal, Upload, ImageIcon } from "lucide-react"
 import Link from "next/link"
@@ -41,86 +41,69 @@ export default function MediaPage() {
   const filteredMedia = mediaFiles.filter((file) => file.name.toLowerCase().includes(searchTerm.toLowerCase()))
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Media Library</h1>
-          <p className="text-muted-foreground">Manage images and files for your campaigns</p>
-        </div>
-        <Button asChild>
-          <Link href="/media/upload">
-            <Upload className="mr-2 h-4 w-4" />
-            Upload Media
-          </Link>
-        </Button>
-      </div>
+    <Page>
+      <PageHeader
+        title="Media"
+        description="Images and files for your campaigns."
+        actions={
+          <Button asChild>
+            <Link href="/media/upload">
+              <Upload />
+              Upload media
+            </Link>
+          </Button>
+        }
+      />
 
-      <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle>All Media</CardTitle>
-              <CardDescription>Browse and manage your uploaded media files</CardDescription>
-            </div>
-            <div className="flex items-center space-x-2">
-              <div className="relative">
-                <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                  placeholder="Search media..."
-                  className="pl-8 w-[300px]"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
+      <Section
+        label="All media"
+        aside={
+          <label className="relative w-64">
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-neutral-400" />
+            <Input
+              placeholder="Search media"
+              className="h-8 pl-8 text-meta "
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </label>
+        }
+      >
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredMedia.map((file) => (
+            <div key={file.id} className="overflow-hidden rounded-xl border border-black/10">
+              <div className="aspect-video overflow-hidden border-b border-black/[0.06] bg-neutral-50">
+                <img src={file.url || "/placeholder.svg"} alt={file.name} className="h-full w-full object-cover" />
+              </div>
+              <div className="flex items-center justify-between gap-3 p-4">
+                <div className="min-w-0 space-y-1">
+                  <div className="truncate text-body text-black">{file.name}</div>
+                  <div className="text-meta text-neutral-500">
+                    {file.size} · {new Date(file.uploadDate).toLocaleDateString()}
+                  </div>
+                </div>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon" className="size-8 shrink-0" aria-label="More actions">
+                      <MoreHorizontal />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem>
+                      <ImageIcon className="mr-2 size-4" />
+                      Insert
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>Copy URL</DropdownMenuItem>
+                    <DropdownMenuItem>Download</DropdownMenuItem>
+                    <DropdownMenuItem>Rename</DropdownMenuItem>
+                    <DropdownMenuItem className="text-red-600">Delete</DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </div>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredMedia.map((file) => (
-              <Card key={file.id} className="hover:shadow-md transition-shadow">
-                <CardContent className="p-4">
-                  <div className="space-y-3">
-                    <div className="aspect-video bg-muted rounded-lg flex items-center justify-center overflow-hidden">
-                      <img
-                        src={file.url || "/placeholder.svg"}
-                        alt={file.name}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <div className="font-medium text-sm truncate">{file.name}</div>
-                      <div className="text-xs text-muted-foreground">{file.size}</div>
-                      <div className="text-xs text-muted-foreground">
-                        {new Date(file.uploadDate).toLocaleDateString()}
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <Button size="sm" variant="outline">
-                        <ImageIcon className="mr-2 h-4 w-4" />
-                        Insert
-                      </Button>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="sm">
-                            <MoreHorizontal className="h-4 w-4" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem>Copy URL</DropdownMenuItem>
-                          <DropdownMenuItem>Download</DropdownMenuItem>
-                          <DropdownMenuItem>Rename</DropdownMenuItem>
-                          <DropdownMenuItem className="text-red-600">Delete</DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+          ))}
+        </div>
+      </Section>
+    </Page>
   )
 }
