@@ -19,14 +19,33 @@ export type BlockType =
 
 export type Align = "left" | "center" | "right"
 
-export interface HeadingData {
+export type BlockFont = "" | "geist" | "system" | "inter" | "arial" | "georgia"
+export type TextWeight = "regular" | "medium" | "semibold" | "bold"
+export type LineSpacing = "tight" | "normal" | "relaxed" | "loose"
+export type LetterSpacing = "tight" | "normal" | "wide"
+export type ParagraphSpacing = "none" | "small" | "normal" | "large"
+
+/** Per-block font. Empty or missing means "use the email's font". */
+export interface FontOverride {
+  font?: BlockFont
+}
+
+/** Optional typography overrides. Missing values fall back to the shared type scale. */
+export interface TextStyleOverrides extends FontOverride {
+  weight?: TextWeight
+  lineHeight?: LineSpacing
+  letterSpacing?: LetterSpacing
+  paragraphSpacing?: ParagraphSpacing
+}
+
+export interface HeadingData extends TextStyleOverrides {
   content: string
   level: 1 | 2 | 3
   alignment: Align
   color: string
 }
 
-export interface TextData {
+export interface TextData extends TextStyleOverrides {
   content: string
   alignment: Align
   size: "small" | "body" | "large"
@@ -42,13 +61,18 @@ export interface ImageData {
   radius: 0 | 8 | 12
 }
 
-export interface ButtonData {
+export type ButtonCorners = "none" | "small" | "medium" | "large" | "full"
+export type ButtonSize = "small" | "medium" | "large"
+
+export interface ButtonData extends FontOverride {
   label: string
   url: string
   variant: "filled" | "outline"
   color: string
   alignment: Align
-  borderRadius: "none" | "small" | "full"
+  borderRadius: ButtonCorners
+  size?: ButtonSize
+  width?: "auto" | "full"
 }
 
 export interface DividerData {
@@ -60,14 +84,14 @@ export interface SpacerData {
   height: 8 | 12 | 16 | 24 | 32 | 48 | 64
 }
 
-export interface ColumnsData {
+export interface ColumnsData extends FontOverride {
   left: string
   right: string
   rightImage: string
   variant: "plain" | "card"
 }
 
-export interface HeaderData {
+export interface HeaderData extends FontOverride {
   title: string
   subtitle: string
   logoUrl: string
@@ -78,7 +102,7 @@ export interface HeaderData {
   alignment: Align
 }
 
-export interface FooterData {
+export interface FooterData extends FontOverride {
   text: string
   companyName: string
   address: string
@@ -125,7 +149,7 @@ export function logoSrcError(src: string): string | null {
   return null
 }
 
-export interface CalloutData {
+export interface CalloutData extends FontOverride {
   content: string
   backgroundColor: string
   textColor: string
@@ -139,14 +163,14 @@ export interface ListItem {
   content: string
 }
 
-export interface ListData {
+export interface ListData extends TextStyleOverrides {
   items: ListItem[]
   style: "bullet" | "number"
   markerColor: string
   alignment: Align
 }
 
-export interface MetaData {
+export interface MetaData extends FontOverride {
   label: string
   value: string
   valueUrl: string
@@ -159,12 +183,12 @@ export interface LinkItem {
   url: string
 }
 
-export interface LinksData {
+export interface LinksData extends FontOverride {
   items: LinkItem[]
   alignment: Align
 }
 
-export interface BannerData {
+export interface BannerData extends FontOverride {
   eyebrow: string
   title: string
   subtitle: string
@@ -173,9 +197,12 @@ export interface BannerData {
   subtitleColor: string
   showMark: boolean
   markColor: string
+  fill?: BannerFill
 }
 
-export interface CardData {
+export type BannerFill = "solid" | CardPlaceholder
+
+export interface CardData extends FontOverride {
   title: string
   body: string
   buttonLabel: string
@@ -184,6 +211,56 @@ export interface CardData {
   buttonColor: string
   imageUrl: string
   imageAlt: string
+  radius?: number
+  placeholder?: CardPlaceholder
+}
+
+export type CardPlaceholder = "sky" | "meadow" | "iris" | "dawn"
+
+export const CARD_PLACEHOLDERS: Record<CardPlaceholder, { label: string; base: string; layers: string[] }> = {
+  sky: {
+    label: "Sky",
+    base: "#f0f9ff",
+    layers: [
+      "radial-gradient(60% 80% at 80% 110%, rgba(84, 162, 255, 0.45), transparent 70%)",
+      "radial-gradient(55% 70% at 10% 100%, rgba(0, 188, 254, 0.28), transparent 70%)",
+      "radial-gradient(45% 60% at 95% 10%, rgba(223, 242, 254, 0.95), transparent 70%)",
+    ],
+  },
+  meadow: {
+    label: "Meadow",
+    base: "#f8fbf8",
+    layers: [
+      "radial-gradient(55% 75% at 72% 105%, rgba(170, 232, 150, 0.85), transparent 70%)",
+      "radial-gradient(45% 65% at 18% 100%, rgba(95, 200, 144, 0.45), transparent 70%)",
+      "radial-gradient(35% 55% at 95% 55%, rgba(205, 241, 196, 0.8), transparent 70%)",
+      "radial-gradient(30% 45% at 5% 60%, rgba(220, 244, 228, 0.9), transparent 70%)",
+    ],
+  },
+  iris: {
+    label: "Iris",
+    base: "#f5f6fb",
+    layers: [
+      "radial-gradient(60% 70% at 15% 95%, rgba(150, 196, 255, 0.55), transparent 70%)",
+      "radial-gradient(55% 65% at 75% 100%, rgba(221, 201, 255, 0.72), transparent 70%)",
+      "radial-gradient(45% 55% at 90% 20%, rgba(246, 204, 218, 0.45), transparent 70%)",
+    ],
+  },
+  dawn: {
+    label: "Dawn",
+    base: "#fbf8f5",
+    layers: [
+      "radial-gradient(60% 70% at 85% 100%, rgba(255, 216, 183, 0.6), transparent 70%)",
+      "radial-gradient(50% 60% at 10% 90%, rgba(123, 211, 206, 0.35), transparent 70%)",
+    ],
+  },
+}
+
+export const CARD_DEFAULT_RADIUS = 4
+
+export function cardPlaceholderBackground(id: CardPlaceholder | undefined): string {
+  const wash = CARD_PLACEHOLDERS[id ?? "iris"] ?? CARD_PLACEHOLDERS.iris
+  return [...wash.layers, wash.base].join(", ")
 }
 
 export type BlockData =
@@ -209,6 +286,8 @@ export interface NewsletterBlock {
   id: string
   type: BlockType
   data: BlockData
+  locked?: boolean
+  hidden?: boolean
 }
 
 export interface BlockComponentProps<T extends BlockData = BlockData> {
@@ -252,13 +331,15 @@ export const BLOCK_TEMPLATES: Record<BlockType, () => BlockData> = {
     label: "Continue",
     url: "",
     variant: "filled" as const,
-    color: "#111827",
+    color: "#090b0c",
     alignment: "left" as const,
     borderRadius: "full" as const,
+    size: "medium" as const,
+    width: "auto" as const,
   }),
   divider: () => ({
     style: "solid" as const,
-    color: "#e5e7eb",
+    color: "#e5e5e5",
   }),
   spacer: () => ({
     height: 12 as const,
@@ -276,7 +357,7 @@ export const BLOCK_TEMPLATES: Record<BlockType, () => BlockData> = {
     logoWidth: 120,
     showDate: false,
     backgroundColor: "#ffffff",
-    textColor: "#111827",
+    textColor: "#090b0c",
     alignment: "left" as const,
   }),
   footer: () => ({
@@ -285,7 +366,7 @@ export const BLOCK_TEMPLATES: Record<BlockType, () => BlockData> = {
     address: "100 Market Street, San Francisco, CA 94105",
     unsubscribeUrl: "",
     backgroundColor: "#ffffff",
-    textColor: "#9ca3af",
+    textColor: "#a1a1a1",
     alignment: "left" as const,
   }),
   socials: () => ({
@@ -299,7 +380,7 @@ export const BLOCK_TEMPLATES: Record<BlockType, () => BlockData> = {
     ],
     alignment: "left" as const,
     iconSize: 16 as const,
-    iconColor: "#4b5563",
+    iconColor: "#737373",
   }),
   logo: () => ({
     src: "",
@@ -307,14 +388,14 @@ export const BLOCK_TEMPLATES: Record<BlockType, () => BlockData> = {
     alignment: "left" as const,
     width: 120,
     showRule: false,
-    ruleColor: "#f6821f",
+    ruleColor: "#090b0c",
   }),
   callout: () => ({
     content: "482913",
-    backgroundColor: "#e7f6ec",
-    textColor: "#111827",
+    backgroundColor: "#f5f5f5",
+    textColor: "#090b0c",
     alignment: "left" as const,
-    radius: 6,
+    radius: 4,
     mono: false,
   }),
   list: () => ({
@@ -323,7 +404,7 @@ export const BLOCK_TEMPLATES: Record<BlockType, () => BlockData> = {
       { id: generateBlockId(), content: "Second item" },
     ],
     style: "bullet" as const,
-    markerColor: "#f6821f",
+    markerColor: "#a1a1a1",
     alignment: "left" as const,
   }),
   meta: () => ({
@@ -344,11 +425,12 @@ export const BLOCK_TEMPLATES: Record<BlockType, () => BlockData> = {
     eyebrow: "This month",
     title: "A clearer way to ship the update",
     subtitle: "Short context that sits under the title.",
-    backgroundColor: "#1c1917",
-    titleColor: "#f5c542",
-    subtitleColor: "#e7e5e4",
-    showMark: true,
-    markColor: "#f97316",
+    backgroundColor: "#090b0c",
+    titleColor: "#090b0c",
+    subtitleColor: "#525252",
+    showMark: false,
+    markColor: "#090b0c",
+    fill: "sky" as const,
   }),
   card: () => ({
     title: "A related story",
@@ -356,9 +438,11 @@ export const BLOCK_TEMPLATES: Record<BlockType, () => BlockData> = {
     buttonLabel: "Learn more",
     buttonUrl: "",
     buttonVariant: "outline" as const,
-    buttonColor: "#f97316",
+    buttonColor: "#090b0c",
     imageUrl: "",
     imageAlt: "",
+    radius: CARD_DEFAULT_RADIUS,
+    placeholder: "iris" as const,
   }),
 }
 
