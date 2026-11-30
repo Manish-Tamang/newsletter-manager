@@ -135,7 +135,7 @@ export function TemplateEditor({ template, onSave, onCancel, loading = false }: 
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Templates
           </Button>
-          {autoSaveStatus && <span className="text-xs text-gray-500">{autoSaveStatus}</span>}
+          {autoSaveStatus && <span className="text-caption text-gray-500">{autoSaveStatus}</span>}
         </div>
         <div className="flex items-center gap-3">
           <Button
@@ -150,7 +150,7 @@ export function TemplateEditor({ template, onSave, onCancel, loading = false }: 
           <Button
             onClick={handleSave}
             disabled={loading || !name.trim() || isCapturingScreenshot}
-            className="bg-black text-white hover:bg-gray-800 rounded-full px-6"
+           
           >
             <Save className="mr-2 h-4 w-4" />
             {loading ? "Saving..." : isCapturingScreenshot ? "Capturing..." : "Save Template"}
@@ -162,12 +162,12 @@ export function TemplateEditor({ template, onSave, onCancel, loading = false }: 
         <div className="md:col-span-1 space-y-6">
           <Card className="border border-gray-200">
             <CardHeader>
-              <CardTitle className="text-lg font-medium">Template Details</CardTitle>
-              <CardDescription className="text-gray-600">Basic information about your template</CardDescription>
+              <CardTitle>Template Details</CardTitle>
+              <CardDescription>Basic information about your template</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="name" className="text-sm font-medium text-gray-700">Template Name *</Label>
+                <Label htmlFor="name" className="text-ui font-medium text-gray-700">Template Name *</Label>
                 <Input
                   id="name"
                   value={name}
@@ -178,7 +178,7 @@ export function TemplateEditor({ template, onSave, onCancel, loading = false }: 
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="description" className="text-sm font-medium text-gray-700">Description</Label>
+                <Label htmlFor="description" className="text-ui font-medium text-gray-700">Description</Label>
                 <Textarea
                   id="description"
                   value={description}
@@ -190,7 +190,7 @@ export function TemplateEditor({ template, onSave, onCancel, loading = false }: 
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="category" className="text-sm font-medium text-gray-700">Category</Label>
+                <Label htmlFor="category" className="text-ui font-medium text-gray-700">Category</Label>
                 <Select value={category} onValueChange={setCategory}>
                   <SelectTrigger className="border-gray-300 focus:border-black focus:ring-black">
                     <SelectValue placeholder="Select category" />
@@ -208,11 +208,11 @@ export function TemplateEditor({ template, onSave, onCancel, loading = false }: 
               </div>
 
               <div className="space-y-2">
-                <Label className="text-sm font-medium text-gray-700">Editor Type</Label>
+                <Label className="text-ui font-medium text-gray-700">Editor Type</Label>
                 <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
                   <div className="flex items-center space-x-2">
                     <Type className="h-4 w-4 text-gray-500" />
-                    <span className="text-sm text-gray-600">Visual Builder</span>
+                    <span className="text-meta text-neutral-500">Visual Builder</span>
                   </div>
                   <Switch
                     checked={isHtml}
@@ -221,7 +221,7 @@ export function TemplateEditor({ template, onSave, onCancel, loading = false }: 
                   />
                   <div className="flex items-center space-x-2">
                     <Code className="h-4 w-4 text-gray-500" />
-                    <span className="text-sm text-gray-600">Raw HTML</span>
+                    <span className="text-meta text-neutral-500">Raw HTML</span>
                   </div>
                 </div>
               </div>
@@ -231,28 +231,28 @@ export function TemplateEditor({ template, onSave, onCancel, loading = false }: 
           {template && (
             <Card className="border border-gray-200">
               <CardHeader>
-                <CardTitle className="text-lg font-medium">Template Info</CardTitle>
+                <CardTitle>Template Info</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Category:</span>
+                  <span className="text-meta text-neutral-500">Category:</span>
                   <Badge variant="outline" className="bg-gray-100 text-gray-700">{category}</Badge>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Created:</span>
-                  <span className="text-sm text-gray-900">
+                  <span className="text-meta text-neutral-500">Created:</span>
+                  <span className="text-ui text-black">
                     {new Date(template.createdAt).toLocaleDateString()}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Last Modified:</span>
-                  <span className="text-sm text-gray-900">
+                  <span className="text-meta text-neutral-500">Last Modified:</span>
+                  <span className="text-ui text-black">
                     {new Date(template.updatedAt).toLocaleDateString()}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Usage:</span>
-                  <span className="text-sm text-gray-900">{template.usage} times</span>
+                  <span className="text-meta text-neutral-500">Usage:</span>
+                  <span className="text-ui text-black">{template.usage} times</span>
                 </div>
               </CardContent>
             </Card>
@@ -262,8 +262,8 @@ export function TemplateEditor({ template, onSave, onCancel, loading = false }: 
         <div className="md:col-span-2">
           <Card className="border border-gray-200">
             <CardHeader>
-              <CardTitle className="text-lg font-medium">Template Content</CardTitle>
-              <CardDescription className="text-gray-600">
+              <CardTitle>Template Content</CardTitle>
+              <CardDescription>
                 {isHtml
                   ? "Write your HTML email template"
                   : "Create your template with the block editor. Changes auto-save as you build."}
@@ -272,13 +272,13 @@ export function TemplateEditor({ template, onSave, onCancel, loading = false }: 
             <CardContent>
               {isHtml ? (
                 <div className="space-y-2">
-                  <Label htmlFor="content" className="text-sm font-medium text-gray-700">HTML Content</Label>
+                  <Label htmlFor="content" className="text-ui font-medium text-gray-700">HTML Content</Label>
                   <Textarea
                     id="content"
                     placeholder="<html><body><h1>Your HTML content here...</h1></body></html>"
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
-                    className="min-h-[400px] font-mono text-sm border-gray-300 focus:border-black focus:ring-black"
+                    className="min-h-[400px] font-mono text-ui border-gray-300 focus:border-black focus:ring-black"
                   />
                 </div>
               ) : (
@@ -307,13 +307,13 @@ export function TemplateEditor({ template, onSave, onCancel, loading = false }: 
           <div className="space-y-4">
             <div className="border border-gray-200 rounded-lg bg-white">
               <div className="border-b border-gray-100 p-4">
-                <div className="font-medium text-gray-900">{name || "Template Name"}</div>
-                <div className="text-gray-500 text-xs mt-1">from newsletter@manishtamang.com</div>
+                <div className="font-medium text-black">{name || "Template Name"}</div>
+                <div className="text-gray-500 text-caption mt-1">from newsletter@manishtamang.com</div>
               </div>
               <div className="p-6">
                 {getPreviewContent() ? (
                   <div
-                    className="prose prose-lg max-w-none text-gray-900"
+                    className="prose prose-lg max-w-none text-black"
                     dangerouslySetInnerHTML={{ __html: getPreviewContent() }}
                   />
                 ) : (
