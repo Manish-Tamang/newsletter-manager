@@ -96,8 +96,8 @@ export function TemplatePreviewEditor({ template, onSave, onCancel, loading = fa
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight">Edit Template</h2>
-            <p className="text-muted-foreground">Make changes to your template</p>
+            <h2 className="text-title font-medium text-black">Edit Template</h2>
+            <p className="text-body text-neutral-500">Make changes to your template</p>
           </div>
           <div className="flex items-center gap-2">
             <Button
@@ -174,13 +174,13 @@ export function TemplatePreviewEditor({ template, onSave, onCancel, loading = fa
                   <Label htmlFor="category">Editor Type</Label>
                   <div className="flex items-center space-x-2">
                     <Type className="h-4 w-4 text-gray-500" />
-                    <span className="text-sm text-gray-600">Rich Text</span>
+                    <span className="text-meta text-neutral-500">Rich Text</span>
                     <Switch
                       checked={isHtml}
                       onCheckedChange={setIsHtml}
                     />
                     <Code className="h-4 w-4 text-gray-500" />
-                    <span className="text-sm text-gray-600">Raw HTML</span>
+                    <span className="text-meta text-neutral-500">Raw HTML</span>
                   </div>
                 </div>
               </CardContent>
@@ -208,9 +208,9 @@ export function TemplatePreviewEditor({ template, onSave, onCancel, loading = fa
                       placeholder="<html><body><h1>Your HTML content here...</h1></body></html>"
                       value={content}
                       onChange={(e) => setContent(e.target.value)}
-                      className="min-h-[400px] font-mono text-sm"
+                      className="min-h-[400px] font-mono text-ui"
                     />
-                    <p className="text-sm text-gray-500">
+                    <p className="text-meta text-neutral-500">
                       Write your complete HTML email template. You can use variables like {"{{name}}"} which will be replaced automatically.
                     </p>
                   </div>
@@ -222,7 +222,7 @@ export function TemplatePreviewEditor({ template, onSave, onCancel, loading = fa
                       onChange={(html) => setContent(html)}
                       className="w-full h-full min-h-[400px]"
                     />
-                    <p className="text-sm text-gray-500">
+                    <p className="text-meta text-neutral-500">
                       Use the drag-and-drop editor to create your email template. Variables like {"{{name}}"} will be replaced automatically.
                     </p>
                   </div>
@@ -239,8 +239,8 @@ export function TemplatePreviewEditor({ template, onSave, onCancel, loading = fa
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight">{template.name}</h2>
-          <p className="text-muted-foreground">{template.description}</p>
+          <h2 className="text-title font-medium text-black">{template.name}</h2>
+          <p className="text-body text-neutral-500">{template.description}</p>
         </div>
         <div className="flex items-center gap-2">
           <Button
@@ -267,28 +267,28 @@ export function TemplatePreviewEditor({ template, onSave, onCancel, loading = fa
             </CardHeader>
             <CardContent className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Category:</span>
+                <span className="text-meta text-neutral-500">Category:</span>
                 <Badge variant="outline">{template.category}</Badge>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Created:</span>
-                <span className="text-sm text-gray-900">
+                <span className="text-meta text-neutral-500">Created:</span>
+                <span className="text-ui text-black">
                   {new Date(template.createdAt).toLocaleDateString()}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Last Modified:</span>
-                <span className="text-sm text-gray-900">
+                <span className="text-meta text-neutral-500">Last Modified:</span>
+                <span className="text-ui text-black">
                   {new Date(template.updatedAt).toLocaleDateString()}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Usage:</span>
-                <span className="text-sm text-gray-900">{template.usage} times</span>
+                <span className="text-meta text-neutral-500">Usage:</span>
+                <span className="text-ui text-black">{template.usage} times</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Type:</span>
-                <span className="text-sm text-gray-900">
+                <span className="text-meta text-neutral-500">Type:</span>
+                <span className="text-ui text-black">
                   {template.isHtml ? "Raw HTML" : "Rich Text"}
                 </span>
               </div>
@@ -306,13 +306,13 @@ export function TemplatePreviewEditor({ template, onSave, onCancel, loading = fa
             <CardContent>
               <div className="border border-gray-200 rounded-lg bg-white">
                 <div className="border-b border-gray-100 p-4">
-                  <div className="font-medium text-gray-900">{template.name}</div>
-                  <div className="text-gray-500 text-xs mt-1">from newsletter@manishtamang.com</div>
+                  <div className="font-medium text-black">{template.name}</div>
+                  <div className="text-gray-500 text-caption mt-1">from newsletter@manishtamang.com</div>
                 </div>
                 <div className="p-6">
                   {getPreviewContent() ? (
                     <div
-                      className="prose prose-lg max-w-none text-gray-900"
+                      className="prose prose-lg max-w-none text-black"
                       dangerouslySetInnerHTML={{ __html: getPreviewContent() }}
                     />
                   ) : (
