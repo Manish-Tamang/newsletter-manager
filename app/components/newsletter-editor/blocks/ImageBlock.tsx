@@ -1,48 +1,28 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
-import { ImageIcon, Link2 } from "lucide-react"
+import { useState } from "react"
+import { ImageIcon } from "lucide-react"
+import { UploadPlaceholder } from "./UploadPlaceholder"
 import type { BlockComponentProps, ImageData } from "../core/types"
 
 const WIDTHS: Record<ImageData["width"], string> = { full: "100%", medium: "72%", small: "42%" }
 
 export function ImageBlock({ block, onUpdate, isSelected }: BlockComponentProps<ImageData>) {
   const data = block.data
-  const [draft, setDraft] = useState("")
   const [failed, setFailed] = useState(false)
-
-  const submit = (event: FormEvent) => {
-    event.preventDefault()
-    const src = draft.trim()
-    if (!src) return
-    setFailed(false)
-    onUpdate({ src })
-    setDraft("")
-  }
 
   if (!data.src) {
     return (
-      <div className={`nl-image-placeholder ${isSelected ? "nl-is-selected" : ""}`}>
-        <div className="nl-image-placeholder-icon">
-          <ImageIcon size={18} />
-        </div>
-        <div className="nl-image-placeholder-copy">
-          <strong>Add an image</strong>
-          <span>Paste a hosted image URL. Inline uploads are not supported by email clients.</span>
-        </div>
-        <form className="nl-image-placeholder-form" onSubmit={submit} onMouseDown={(event) => event.stopPropagation()}>
-          <Link2 size={14} />
-          <input
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            placeholder="https://example.com/image.jpg"
-            aria-label="Image URL"
-          />
-          <button type="submit" disabled={!draft.trim()}>
-            Add
-          </button>
-        </form>
-      </div>
+      <UploadPlaceholder
+        title="Add an image"
+        description="Upload or drop a PNG, JPG, GIF or SVG. It is stored in Sanity."
+        usage="photo"
+        isSelected={isSelected}
+        onSrc={(src) => {
+          setFailed(false)
+          onUpdate({ src })
+        }}
+      />
     )
   }
 

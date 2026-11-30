@@ -44,23 +44,17 @@ export function ColorField({
   }
 
   return (
-    <div className="nl-field">
+    <div className="nl-field nl-field-stacked">
       <div className="nl-field-head">
-        <span className="nl-field-label">{label}</span>
-        {onReset && value ? (
-          <button type="button" className="nl-field-action" onClick={onReset} title="Use theme default">
-            <RotateCcw size={11} />
-            Default
-          </button>
-        ) : null}
+        <span className="nl-field-label" title={label}>{label}</span>
       </div>
-      <div className="nl-color-control">
-        <label className="nl-color-swatch" style={{ backgroundColor: resolved }} title="Pick a color">
+      <div className="nl-color-input">
+        <label className="nl-color-chip" style={{ backgroundColor: resolved }} title="Pick a color">
           <input type="color" value={resolved} onChange={(event) => onChange(event.target.value)} aria-label={`${label} color`} />
         </label>
         <input
-          className="nl-input nl-input-mono"
-          value={text}
+          className="nl-color-hex"
+          value={text.replace(/^#/, "").toUpperCase()}
           onChange={(event) => setText(event.target.value)}
           onBlur={commitText}
           onKeyDown={(event) => {
@@ -69,6 +63,11 @@ export function ColorField({
           spellCheck={false}
           aria-label={`${label} hex`}
         />
+        {onReset && value ? (
+          <button type="button" className="nl-color-reset" onClick={onReset} title="Use theme default" aria-label="Use theme default">
+            <RotateCcw size={11} />
+          </button>
+        ) : null}
       </div>
       {presets && presets.length > 0 ? (
         <div className="nl-swatch-row">
@@ -80,6 +79,7 @@ export function ColorField({
               style={{ backgroundColor: swatch }}
               onClick={() => onChange(swatch)}
               title={swatch}
+              aria-label={`Use ${swatch}`}
             />
           ))}
         </div>

@@ -1,0 +1,50 @@
+---
+import { appUrl } from "../../data/site";
+---
+
+<section class="inset-panel sky relative">
+  <div class="mx-auto flex max-w-[1248px] flex-col items-center px-5 pt-36 text-center md:pt-44">
+    <a
+      href="/product"
+      class="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white/40 px-3 py-1 text-[13px] font-medium tracking-[-0.01em] text-ink/80 backdrop-blur-sm transition-colors hover:bg-white/60"
+    >
+      A newsletter workspace
+      <svg class="size-3 text-ink/50" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </a>
+    <h1 class="display mt-6 max-w-[15ch] text-[44px] sm:text-[56px] md:text-[64px]">
+      Write emails that look finished.
+    </h1>
+    <p class="mt-5 max-w-[34rem] text-[17px] leading-7 tracking-[-0.012em] text-ink/65">
+      A block canvas, your subscribers, and sending, in one calm place. Every letter keeps one margin and one type scale.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a href={appUrl} class="btn-ink">
+        Open the app
+        <svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a>
+      <a href="/product" class="inline-flex h-10 items-center rounded-xl px-4 text-[15px] font-medium tracking-[-0.01em] text-ink/80 transition-colors hover:bg-white/40 hover:text-ink">
+        See how it works
+      </a>
+    </div>
+
+    <div class="relative mt-16 w-full max-w-[1100px] md:mt-20">
+      <div class="overflow-hidden rounded-t-[18px] border border-b-0 border-white/70 bg-white/70 p-1.5 pb-0 shadow-[0_30px_80px_-30px_rgb(2_74_112_/_0.45)] backdrop-blur-xl">
+        <div class="flex h-9 items-center gap-2 px-3">
+          <span class="size-3 rounded-full bg-[#ff5f57]"></span>
+          <span class="size-3 rounded-full bg-[#febc2e]"></span>
+          <span class="size-3 rounded-full bg-[#28c840]"></span>
+          <span class="ml-3 truncate text-[13px] text-ink/55">Patra · Editor</span>
+        </div>
+        <img
+          src="/screens/editor.webp"
+          alt="The Patra editor: layers on the left, an email on the canvas, banner settings on the right"
+          width="1280"
+          height="760"
+          class="block w-full rounded-t-[12px] border border-b-0 border-black/[0.06]"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </div>
+</section>

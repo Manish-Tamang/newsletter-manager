@@ -8,14 +8,16 @@ import {
   forwardRef,
   useImperativeHandle,
 } from "react"
+import { Monitor, Smartphone } from "lucide-react"
 import { EditorToolbar } from "./toolbar/EditorToolbar"
 import { BlockRenderer } from "./canvas/BlockRenderer"
 import { AddBlockMenu } from "./canvas/AddBlockMenu"
-import { BlockPalette } from "./canvas/BlockPalette"
+import { LeftPanel } from "./canvas/LeftPanel"
 import { EmptyCanvas } from "./canvas/EmptyCanvas"
 import { InspectorPanel } from "./inspector/InspectorPanel"
 import type { InspectorTab } from "./inspector/inspector-context"
-import { FONT_STACKS } from "./core/theme"
+import { CANVAS_FONT_STACKS, CANVAS_MONO_STACK, CARD_BORDER_WIDTHS, CARD_SHADOWS } from "./core/theme"
+import { typeVars } from "./core/typography"
 import { type Align, type BlockType } from "./core/types"
 import { hasAlignment } from "./core/stack"
 import { useEditorDocument } from "./hooks/useEditorDocument"
@@ -39,6 +41,9 @@ export const NewsletterEditor = forwardRef<NewsletterEditorHandle, NewsletterEdi
     const [isFullscreen, setIsFullscreen] = useState(false)
     const [inspectorTab, setInspectorTab] = useState<InspectorTab>("email")
     const [previewHtml, setPreviewHtml] = useState<string | null>(null)
+    const [previewDevice, setPreviewDevice] = useState<"desktop" | "phone">("desktop")
+    const [canvasDevice, setCanvasDevice] = useState<"desktop" | "phone">("desktop")
+    const isPhone = canvasDevice === "phone"
 
     const selectedIndex = useMemo(
       () => (doc.selectedId ? doc.blocks.findIndex((block) => block.id === doc.selectedId) : -1),
@@ -98,6 +103,7 @@ export const NewsletterEditor = forwardRef<NewsletterEditorHandle, NewsletterEdi
     const alignSelection = useCallback(
       (alignment: Align) => {
         const selected = doc.selectedBlock
+        if (selected?.locked) return
         if (selected && hasAlignment(selected.data)) {
           doc.updateBlock(selected.id, { alignment })
           return
@@ -112,6 +118,17 @@ export const NewsletterEditor = forwardRef<NewsletterEditorHandle, NewsletterEdi
         const target = event.target as HTMLElement | null
         const inField = Boolean(target?.closest("input, textarea, [contenteditable='true']"))
         const mod = event.metaKey || event.ctrlKey
+        const selectedLocked = Boolean(doc.selectedBlock?.locked)
+        if (mod && event.shiftKey && event.key.toLowerCase() === "l" && doc.selectedId) {
+          event.preventDefault()
+          doc.toggleLock(doc.selectedId)
+          return
+        }
+        if (mod && event.shiftKey && event.key.toLowerCase() === "h" && doc.selectedId) {
+          event.preventDefault()
+          doc.toggleHidden(doc.selectedId)
+          return
+        }
         if (mod && event.key.toLowerCase() === "z") {
           event.preventDefault()
           if (event.shiftKey) doc.redo()
@@ -123,12 +140,13 @@ export const NewsletterEditor = forwardRef<NewsletterEditorHandle, NewsletterEdi
           doc.redo()
           return
         }
-        if (mod && event.key.toLowerCase() === "d" && doc.selectedId) {
+        if (mod && event.key.toLowerCase() === "d" && doc.selectedId && !selectedLocked) {
           event.preventDefault()
           doc.duplicateBlock(doc.selectedId)
           return
         }
         if (inField) return
+        if (selectedLocked && event.key !== "Escape") return
         if ((event.key === "Delete" || event.key === "Backspace") && doc.selectedId) {
           event.preventDefault()
           doc.removeBlock(doc.selectedId)
@@ -153,7 +171,8 @@ export const NewsletterEditor = forwardRef<NewsletterEditorHandle, NewsletterEdi
     const handleCanvasPointerDown = (event: React.MouseEvent) => {
       const target = event.target as HTMLElement
       if (!target.closest(".nl-editor-canvas-area")) return
-      if (target.closest(".nl-block-wrapper")) return
+      if (target.closest(".nl-block-wrapper:not(.nl-block-locked)")) return
+      if (target.closest(".nl-block-controls")) return
       if (target.closest(".nl-add-block-zone")) return
       if (target.closest(".nl-add-menu")) return
       if (target.closest(".nl-layout-picker")) return
@@ -162,16 +181,42 @@ export const NewsletterEditor = forwardRef<NewsletterEditorHandle, NewsletterEdi
       clearSelection()
     }
 
+    const previousVisibleType = (index: number) => {
+      for (let i = index - 1; i >= 0; i -= 1) {
+        if (!doc.blocks[i].hidden) return doc.blocks[i].type
+      }
+      return null
+    }
+
     const frameStyle = {
-      ["--nl-font" as string]: FONT_STACKS[doc.theme.font],
+      ...typeVars(),
+      ["--nl-font" as string]: CANVAS_FONT_STACKS[doc.theme.font] ?? CANVAS_FONT_STACKS.system,
+      ["--nl-mono" as string]: CANVAS_MONO_STACK,
       ["--nl-heading" as string]: doc.theme.headingColor,
       ["--nl-text" as string]: doc.theme.textColor,
       ["--nl-muted" as string]: doc.theme.mutedColor,
       ["--nl-link" as string]: doc.theme.linkColor,
       ["--nl-accent" as string]: doc.theme.accentColor,
-      ["--nl-pad-x" as string]: `${doc.theme.paddingX}px`,
+      ["--nl-pad-x" as string]: `${isPhone ? Math.min(doc.theme.paddingX, 20) : doc.theme.paddingX}px`,
+      ...(isPhone
+        ? {
+            ["--nl-h1-size" as string]: "24px",
+            ["--nl-h1-line" as string]: "1.22",
+            ["--nl-h2-size" as string]: "19px",
+            ["--nl-h3-size" as string]: "16px",
+            ["--nl-bannerTitle-size" as string]: "20px",
+          }
+        : null),
       background: doc.theme.cardBackground,
       borderRadius: doc.theme.cardRadius,
+      boxShadow: [
+        CARD_BORDER_WIDTHS[doc.theme.cardBorder ?? "none"]
+          ? `0 0 0 ${CARD_BORDER_WIDTHS[doc.theme.cardBorder]}px ${doc.theme.cardBorderColor || "#e5e5e5"}`
+          : "",
+        CARD_SHADOWS[doc.theme.cardShadow ?? "soft"] === "none" ? "" : CARD_SHADOWS[doc.theme.cardShadow ?? "soft"],
+      ]
+        .filter(Boolean)
+        .join(", ") || "none",
       color: doc.theme.textColor,
     }
 
@@ -183,6 +228,7 @@ export const NewsletterEditor = forwardRef<NewsletterEditorHandle, NewsletterEdi
           onAlign={alignSelection}
           emailAlign={doc.theme.align}
           selected={doc.selectedBlock}
+          locked={Boolean(doc.selectedBlock?.locked)}
           isFirst={selectedIndex <= 0}
           isLast={selectedIndex === doc.blocks.length - 1}
           canUndo={doc.canUndo}
@@ -193,34 +239,46 @@ export const NewsletterEditor = forwardRef<NewsletterEditorHandle, NewsletterEdi
           onMoveDown={() => doc.selectedId && doc.moveBlock(doc.selectedId, "down")}
           onDuplicate={() => doc.selectedId && doc.duplicateBlock(doc.selectedId)}
           onDelete={() => {
-            if (!doc.selectedId) return
+            if (!doc.selectedId || doc.selectedBlock?.locked) return
             doc.removeBlock(doc.selectedId)
           }}
+          device={canvasDevice}
+          onDeviceChange={setCanvasDevice}
           onPreview={() =>
             setPreviewHtml(
               doc.exportHtml() ||
                 "<p style='padding:32px;font-family:sans-serif;color:#71717a;text-align:center'>Nothing to preview yet. Add a block or pick a layout.</p>"
             )
           }
+          getHtml={doc.exportHtml}
           onPickLayout={applyPreset}
           onBlank={startBlank}
           saveStatus={doc.saveStatus}
         />
         <div className="nl-editor-body">
-          <BlockPalette onAdd={(type) => addBlock(type)} />
+          <LeftPanel
+            blocks={doc.blocks}
+            hydrated={doc.hydrated}
+            selectedId={doc.selectedId}
+            onAdd={(type) => addBlock(type)}
+            onSelect={selectBlock}
+            onToggleLock={doc.toggleLock}
+            onToggleHidden={doc.toggleHidden}
+          />
           <div
             className="nl-editor-canvas-area"
             style={{ background: doc.theme.pageBackground }}
             onMouseDown={handleCanvasPointerDown}
           >
-            <div className="nl-editor-canvas">
+            <div className={`nl-editor-canvas ${isPhone ? "nl-is-phone" : ""}`}>
               <div className="nl-email-frame" style={frameStyle}>
                 {doc.theme.showAccentBar ? <div className="nl-accent-bar" /> : null}
                 {doc.blocks.length === 0 ? (
                   <EmptyCanvas onAdd={(type) => addBlock(type)} onPick={applyPreset} />
                 ) : (
                   <>
-                    {doc.blocks.map((block, index) => (
+                    {doc.blocks.map((block, index) =>
+                      block.hidden ? null : (
                       <div key={block.id}>
                         <BlockRenderer
                           block={block}
@@ -232,12 +290,14 @@ export const NewsletterEditor = forwardRef<NewsletterEditorHandle, NewsletterEdi
                           isFirst={index === 0}
                           isLast={index === doc.blocks.length - 1}
                           isSelected={doc.selectedId === block.id}
-                          previousType={index > 0 ? doc.blocks[index - 1].type : null}
+                          previousType={previousVisibleType(index)}
                           onSelect={selectBlock}
+                          onToggleLock={doc.toggleLock}
                         />
                         {index < doc.blocks.length - 1 ? <AddBlockMenu onAdd={(type) => addBlock(type, index)} /> : null}
                       </div>
-                    ))}
+                      )
+                    )}
                     <AddBlockMenu onAdd={(type) => addBlock(type, doc.blocks.length - 1)} alwaysVisible />
                   </>
                 )}
@@ -250,8 +310,10 @@ export const NewsletterEditor = forwardRef<NewsletterEditorHandle, NewsletterEdi
             theme={doc.theme}
             selected={doc.selectedBlock}
             onThemeChange={doc.updateTheme}
+            onToggleLock={doc.toggleLock}
+            onToggleHidden={doc.toggleHidden}
             onUpdateBlock={(data, options) => {
-              if (!doc.selectedId) return
+              if (!doc.selectedId || doc.selectedBlock?.locked) return
               doc.updateBlock(doc.selectedId, data, options)
             }}
           />
@@ -262,13 +324,32 @@ export const NewsletterEditor = forwardRef<NewsletterEditorHandle, NewsletterEdi
               <div className="nl-preview-head">
                 <div>
                   <strong>Preview</strong>
-                  <span>How the email will look in a client</span>
+                  <span>{previewDevice === "phone" ? "Phone, 375px wide" : "Desktop inbox"}</span>
                 </div>
-                <button type="button" onClick={() => setPreviewHtml(null)}>
-                  Close
-                </button>
+                <div className="nl-preview-actions">
+                  <div className="nl-segmented nl-preview-devices" role="radiogroup" aria-label="Preview size">
+                    {(["desktop", "phone"] as const).map((device) => (
+                      <button
+                        key={device}
+                        type="button"
+                        role="radio"
+                        aria-checked={previewDevice === device}
+                        className={`nl-segment ${previewDevice === device ? "nl-is-active" : ""}`}
+                        onClick={() => setPreviewDevice(device)}
+                      >
+                        {device === "desktop" ? <Monitor size={13} strokeWidth={2} /> : <Smartphone size={13} strokeWidth={2} />}
+                        {device === "desktop" ? "Desktop" : "Phone"}
+                      </button>
+                    ))}
+                  </div>
+                  <button type="button" className="nl-preview-close" onClick={() => setPreviewHtml(null)}>
+                    Close
+                  </button>
+                </div>
               </div>
-              <iframe title="Email preview" className="nl-preview-frame" srcDoc={previewHtml} />
+              <div className={`nl-preview-stage nl-preview-${previewDevice}`}>
+                <iframe title="Email preview" className="nl-preview-frame" srcDoc={previewHtml} />
+              </div>
             </div>
           </div>
         ) : null}

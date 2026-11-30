@@ -1,15 +1,14 @@
 "use client"
 
 import type { CSSProperties } from "react"
+import { TYPE } from "../core/typography"
+import { buttonLook } from "../core/button"
 import type { BlockComponentProps, ButtonData } from "../core/types"
 import { useEditable } from "./useEditable"
 
-export function buttonRadius(radius: ButtonData["borderRadius"]): string {
-  return radius === "full" ? "999px" : radius === "small" ? "6px" : "0px"
-}
-
 export function ButtonBlock({ block, onUpdate }: BlockComponentProps<ButtonData>) {
-  const { label, variant, color, alignment, borderRadius } = block.data
+  const { label, alignment } = block.data
+  const look = buttonLook(block.data)
   const editable = useEditable<HTMLSpanElement>({
     value: label,
     mode: "singleline",
@@ -17,16 +16,17 @@ export function ButtonBlock({ block, onUpdate }: BlockComponentProps<ButtonData>
   })
 
   const style: CSSProperties = {
-    display: "inline-block",
-    padding: "10px 18px",
-    backgroundColor: variant === "filled" ? color : "transparent",
-    color: variant === "filled" ? "#ffffff" : color,
-    border: variant === "outline" ? `1px solid ${color}` : "1px solid transparent",
-    borderRadius: buttonRadius(borderRadius),
-    fontSize: 14,
-    fontWeight: 600,
-    lineHeight: 1.2,
-    letterSpacing: "-0.01em",
+    display: look.fullWidth ? "block" : "inline-block",
+    textAlign: "center",
+    padding: look.padding,
+    backgroundColor: look.background,
+    color: look.textColor,
+    border: look.border,
+    borderRadius: look.radius,
+    fontSize: look.fontSize,
+    fontWeight: TYPE.button.weight,
+    lineHeight: TYPE.button.line,
+    letterSpacing: TYPE.button.tracking,
     minWidth: 24,
   }
 

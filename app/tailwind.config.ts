@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import colors from "tailwindcss/colors";
 
 // all in fixtures is set to tailwind v3 as interims solutions
 
@@ -12,7 +13,32 @@ const config: Config = {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			sans: ['var(--font-geist-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+  			mono: ['var(--font-geist-mono)', 'ui-monospace', 'monospace'],
+  		},
+  		letterSpacing: {
+  			display: '-0.035em',
+  		},
+  		fontSize: {
+  			caption: ['12px', { lineHeight: '16px', letterSpacing: '0em' }],
+  			meta: ['13px', { lineHeight: '20px', letterSpacing: '-0.003em' }],
+  			ui: ['14px', { lineHeight: '20px', letterSpacing: '-0.006em' }],
+  			body: ['15px', { lineHeight: '24px', letterSpacing: '-0.01em' }],
+  			lead: ['17px', { lineHeight: '26px', letterSpacing: '-0.014em' }],
+  			title: ['20px', { lineHeight: '28px', letterSpacing: '-0.02em' }],
+  			stat: ['28px', { lineHeight: '32px', letterSpacing: '-0.03em' }],
+  			display: ['36px', { lineHeight: '40px', letterSpacing: '-0.035em' }],
+  		},
+  		boxShadow: {
+  			surface: '0 1px 2px rgb(0 0 0 / 0.04), 0 0 0 1px rgb(10 10 10 / 0.08)',
+  			pill: '0 1px 2px rgb(0 0 0 / 0.06), 0 0 0 0.5px rgb(10 10 10 / 0.08)',
+  		},
   		colors: {
+  			gray: colors.neutral,
+  			blue: colors.sky,
+  			black: '#090b0c',
+  			mist: { 800: '#22292b', 950: '#090b0c' },
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
@@ -65,9 +91,13 @@ const config: Config = {
   			}
   		},
   		borderRadius: {
-  			lg: 'var(--radius)',
-  			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
+  			DEFAULT: '4px',
+  			sm: '4px',
+  			md: '8px',
+  			lg: '12px',
+  			xl: '16px',
+  			'2xl': '20px',
+  			'3xl': '24px'
   		},
   		keyframes: {
   			'accordion-down': {

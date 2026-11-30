@@ -1,14 +1,20 @@
-# Newsletter App with Resend.com Integration
+# Patra
 
-A modern newsletter management platform built with Next.js and integrated with Resend.com for reliable email delivery.
+A newsletter workspace: a Figma-style block editor for emails, subscribers, campaigns and templates, sent through Resend.com and stored in Sanity.
 
-## Screenshots
+<p align="center">
+  <img src="./docs/previews/editor.webp" alt="Patra email editor with layers, canvas and settings panel" width="860">
+</p>
 
-Integrated editor and app screens:
+## Previews
 
-![Integrated with Unlayer Editor](./public/screenzy-1758092241948.png)
+<p align="center">
+  <img src="./docs/previews/dashboard.webp" alt="Patra dashboard" width="860">
+</p>
 
-![Newsletter Pro built with Next.js and Resend](./public/screenzy-1758092099337.png)
+<p align="center">
+  <img src="./docs/previews/website.webp" alt="Patra marketing site" width="860">
+</p>
 
 ## Features
 
@@ -200,7 +206,7 @@ The app includes several API routes for email and subscriber functionality:
 ## Project Structure
 
 ```
-newsletter-app/
+patra/
 ├── app/                    # Next.js app directory
 │   ├── api/               # API routes
 │   │   ├── email/         # Email API endpoints

@@ -16,7 +16,7 @@ export function CampaignForm({ title, setTitle, subject, setSubject }: Props) {
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <Label htmlFor="name" className="text-sm font-medium">Campaign Name</Label>
+        <Label htmlFor="name" className="text-ui font-medium">Campaign Name</Label>
         <Input
           id="name"
           placeholder="e.g., Weekly Newsletter #48"
@@ -24,11 +24,11 @@ export function CampaignForm({ title, setTitle, subject, setSubject }: Props) {
           onChange={(e) => setTitle(e.target.value)}
           className="border-0 bg-gray-50 focus-visible:ring-0 focus-visible:ring-offset-0"
         />
-        <p className="text-sm text-gray-500">Internal reference name</p>
+        <p className="text-meta text-neutral-500">Internal reference name</p>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="subject" className="text-sm font-medium">Email Subject</Label>
+        <Label htmlFor="subject" className="text-ui font-medium">Email Subject</Label>
         <Input
           id="subject"
           placeholder="e.g., This week's updates and insights"
@@ -36,27 +36,27 @@ export function CampaignForm({ title, setTitle, subject, setSubject }: Props) {
           onChange={(e) => setSubject(e.target.value)}
           className="border-0 bg-gray-50 focus-visible:ring-0 focus-visible:ring-offset-0"
         />
-        <p className="text-sm text-gray-500">What subscribers will see in their inbox</p>
+        <p className="text-meta text-neutral-500">What subscribers will see in their inbox</p>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="fromAddress" className="text-sm font-medium">From Address</Label>
+        <Label htmlFor="fromAddress" className="text-ui font-medium">From Address</Label>
         <Input id="fromAddress" value="newsletter@manishtamang.com" disabled className="border-0 bg-gray-50 focus-visible:ring-0 focus-visible:ring-offset-0" />
-        <p className="text-sm text-gray-500">Sender email address</p>
+        <p className="text-meta text-neutral-500">Sender email address</p>
       </div>
 
       <div className="space-y-4">
-        <Label className="text-sm font-medium">Subscriber Lists</Label>
+        <Label className="text-ui font-medium">Subscriber Lists</Label>
         <div className="flex flex-wrap gap-2">
           <Badge variant="secondary" className="bg-gray-100 text-gray-700 hover:bg-gray-200 px-3 py-1">
             Default list
-            <button className="ml-2 hover:text-gray-900">
+            <button className="ml-2 hover:text-black">
               <X className="h-3 w-3" />
             </button>
           </Badge>
         </div>
         <Input placeholder="Add subscriber list..." className="border-0 bg-gray-50 focus-visible:ring-0 focus-visible:ring-offset-0" />
-        <p className="text-sm text-gray-500">Press Enter to add a list</p>
+        <p className="text-meta text-neutral-500">Press Enter to add a list</p>
       </div>
     </div>
   )

@@ -6,7 +6,7 @@ import { Header } from "@/components/layout/header"
 
 export const metadata: Metadata = {
   title: "App",
-  description: "Gulle newsletter workspace",
+  description: "Patra newsletter workspace",
 }
 
 export default function AppLayout({
@@ -15,13 +15,11 @@ export default function AppLayout({
   children: React.ReactNode
 }) {
   return (
-    <SidebarProvider>
-      <div className="flex min-h-screen w-full overflow-hidden">
-        <AppSidebar />
-        <div className="flex min-h-screen min-w-0 flex-1 flex-col">
-          <Header />
-          <main className="min-w-0 flex-1 overflow-auto p-6">{children}</main>
-        </div>
+    <SidebarProvider className="app-shell" style={{ "--sidebar-width": "15rem" } as React.CSSProperties}>
+      <AppSidebar />
+      <div className="app-window m-2 flex h-[calc(100svh-1rem)] min-w-0 flex-1 flex-col overflow-hidden rounded-2xl md:ml-0 md:peer-data-[state=collapsed]:ml-2">
+        <Header />
+        <main className="min-w-0 flex-1 overflow-auto p-6">{children}</main>
       </div>
     </SidebarProvider>
   )

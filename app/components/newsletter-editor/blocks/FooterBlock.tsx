@@ -6,7 +6,7 @@ import { useEditable } from "./useEditable"
 export function FooterBlock({ block, onUpdate, isSelected }: BlockComponentProps<FooterData>) {
   const data = block.data
   const alignment = data.alignment || "center"
-  const color = data.textColor || "#9ca3af"
+  const color = data.textColor || "#a1a1a1"
 
   const text = useEditable<HTMLParagraphElement>({
     value: data.text,

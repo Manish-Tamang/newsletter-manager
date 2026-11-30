@@ -1,6 +1,6 @@
 "use client"
 
-import { Eye, Maximize2, Minimize2 } from "lucide-react"
+import { Eye, Maximize2, Minimize2, Monitor, Smartphone } from "lucide-react"
 import type { Align, NewsletterBlock } from "../core/types"
 import { blockAlignment } from "../core/document"
 import type { SaveStatus } from "../hooks/useEditorDocument"
@@ -10,6 +10,8 @@ import { FormatTools } from "./FormatTools"
 import { HistoryTools } from "./HistoryTools"
 import { LayoutPicker } from "./LayoutPicker"
 import { ObjectTools } from "./ObjectTools"
+import { SendTestMenu } from "./SendTestMenu"
+import { SendMenu } from "./SendMenu"
 import { ToolbarButton, ToolbarGroup, ToolbarSeparator } from "./ToolbarGroup"
 
 export function EditorToolbar({
@@ -18,6 +20,7 @@ export function EditorToolbar({
   onAlign,
   emailAlign,
   selected,
+  locked,
   isFirst,
   isLast,
   canUndo,
@@ -29,6 +32,9 @@ export function EditorToolbar({
   onDuplicate,
   onDelete,
   onPreview,
+  device,
+  onDeviceChange,
+  getHtml,
   onPickLayout,
   onBlank,
   saveStatus,
@@ -38,6 +44,7 @@ export function EditorToolbar({
   onAlign: (align: Align) => void
   emailAlign: Align
   selected: NewsletterBlock | null
+  locked: boolean
   isFirst: boolean
   isLast: boolean
   canUndo: boolean
@@ -49,6 +56,9 @@ export function EditorToolbar({
   onDuplicate: () => void
   onDelete: () => void
   onPreview: () => void
+  device: "desktop" | "phone"
+  onDeviceChange: (device: "desktop" | "phone") => void
+  getHtml: () => string | null
   onPickLayout: (id: PresetId) => void
   onBlank: () => void
   saveStatus: SaveStatus
@@ -66,7 +76,7 @@ export function EditorToolbar({
       <AlignmentTools value={alignValue} scope={alignScope} onChange={onAlign} />
       <ToolbarSeparator />
       <ObjectTools
-        disabled={!selected}
+        disabled={!selected || locked}
         isFirst={isFirst}
         isLast={isLast}
         onMoveUp={onMoveUp}
@@ -78,7 +88,18 @@ export function EditorToolbar({
         <span className={`nl-save-status nl-save-${saveStatus}`}>
           {saveStatus === "saved" ? "Saved" : saveStatus === "dirty" ? "Saving" : ""}
         </span>
+        <ToolbarGroup label="Canvas size">
+          <ToolbarButton title="Desktop width" active={device === "desktop"} onClick={() => onDeviceChange("desktop")}>
+            <Monitor size={15} />
+          </ToolbarButton>
+          <ToolbarButton title="Phone width" active={device === "phone"} onClick={() => onDeviceChange("phone")}>
+            <Smartphone size={15} />
+          </ToolbarButton>
+        </ToolbarGroup>
+        <ToolbarSeparator />
         <LayoutPicker onPick={onPickLayout} onBlank={onBlank} />
+        <SendTestMenu getHtml={getHtml} />
+        <SendMenu getHtml={getHtml} />
         <ToolbarGroup label="View">
           <ToolbarButton title="Preview" onClick={onPreview}>
             <Eye size={15} />

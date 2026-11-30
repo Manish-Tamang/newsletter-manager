@@ -16,11 +16,11 @@ export function TemplateCard({ template, onEdit, onDelete, onUse }: TemplateCard
   return (
     <Card className="border border-gray-200 rounded-lg bg-white transition-colors hover:bg-gray-50">
       <CardHeader className="pb-2">
-        <CardTitle className="text-base font-semibold">{template.name}</CardTitle>
-        <CardDescription className="text-xs">{template.description}</CardDescription>
+        <CardTitle className="text-body font-medium">{template.name}</CardTitle>
+        <CardDescription className="text-caption">{template.description}</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="flex items-center justify-between text-xs text-gray-500 mb-2">
+        <div className="flex items-center justify-between text-caption text-gray-500 mb-2">
           <span>{template.category}</span>
           <span>Used {template.usage} times</span>
         </div>

@@ -41,15 +41,15 @@ export const ContentEditor = forwardRef<ContentEditorHandle, Props>(function Con
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-sm font-medium text-gray-400 uppercase tracking-wider">EMAIL BUILDER</h2>
-          <p className="text-gray-600 mt-2">Start from a blank canvas — add blocks to design your email. No template needed.</p>
+          <h2 className="eyebrow">Email builder</h2>
+          <p className="text-meta text-neutral-500">Start from a blank canvas — add blocks to design your email. No template needed.</p>
         </div>
         <div className="flex items-center space-x-2">
           <Type className="h-4 w-4 text-gray-500" />
-          <span className="text-sm text-gray-600">Block Editor</span>
+          <span className="text-meta text-neutral-500">Block Editor</span>
           <Switch checked={useRawHtml} onCheckedChange={setUseRawHtml} />
           <Code className="h-4 w-4 text-gray-500" />
-          <span className="text-sm text-gray-600">Raw HTML</span>
+          <span className="text-meta text-neutral-500">Raw HTML</span>
         </div>
       </div>
 
@@ -75,12 +75,12 @@ export const ContentEditor = forwardRef<ContentEditorHandle, Props>(function Con
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-sm font-medium text-gray-400 uppercase tracking-wider">PREVIEW</h3>
+        <h3 className="eyebrow">Preview</h3>
         <div className="max-w-2xl">
           <div className="border border-gray-200 rounded-lg bg-white">
             <div className="border-b border-gray-100 p-6">
-              <div className="font-medium text-lg">{subject || "Email Subject"}</div>
-              <div className="text-gray-500 text-sm mt-1">from newsletter@manishtamang.com</div>
+              <div className="text-body font-medium">{subject || "Email Subject"}</div>
+              <div className="text-gray-500 text-ui mt-1">from newsletter@manishtamang.com</div>
             </div>
             {previewHtml ? (
               <iframe title="Email preview" className="h-[720px] w-full border-0 bg-transparent" srcDoc={previewHtml} />

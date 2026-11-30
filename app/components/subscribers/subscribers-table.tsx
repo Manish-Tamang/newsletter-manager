@@ -39,7 +39,7 @@ export function SubscribersTable({ contacts, onDelete, isLoading = false }: Subs
       )
     } else {
       return (
-        <Badge variant="default" className="bg-green-100 text-green-700 border-green-200">
+        <Badge variant="secondary">
           Active
         </Badge>
       )
@@ -69,7 +69,7 @@ export function SubscribersTable({ contacts, onDelete, isLoading = false }: Subs
     return (
       <div className="text-center py-12">
         <User className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-        <h3 className="text-lg font-medium text-gray-900 mb-2">No subscribers found</h3>
+        <h3 className="mb-1 text-body font-medium text-black">No subscribers found</h3>
         <p className="text-gray-500">Add your first subscriber to get started.</p>
       </div>
     )
@@ -80,11 +80,11 @@ export function SubscribersTable({ contacts, onDelete, isLoading = false }: Subs
       <Table>
         <TableHeader>
           <TableRow className="bg-gray-50">
-            <TableHead className="font-semibold text-gray-700">Name</TableHead>
-            <TableHead className="font-semibold text-gray-700">Email</TableHead>
-            <TableHead className="font-semibold text-gray-700">Status</TableHead>
-            <TableHead className="font-semibold text-gray-700">Subscribed Date</TableHead>
-            <TableHead className="font-semibold text-gray-700">Source</TableHead>
+            <TableHead className="font-normal">Name</TableHead>
+            <TableHead className="font-normal">Email</TableHead>
+            <TableHead className="font-normal">Status</TableHead>
+            <TableHead className="font-normal">Subscribed Date</TableHead>
+            <TableHead className="font-normal">Source</TableHead>
             <TableHead className="w-[50px]"></TableHead>
           </TableRow>
         </TableHeader>
@@ -97,14 +97,14 @@ export function SubscribersTable({ contacts, onDelete, isLoading = false }: Subs
                     <User className="h-4 w-4 text-blue-600" />
                   </div>
                                      <div>
-                     <div className="font-medium text-gray-900">{getContactName(contact)}</div>
+                     <div className="font-medium text-black">{getContactName(contact)}</div>
                    </div>
                 </div>
               </TableCell>
               <TableCell>
                 <div className="flex items-center space-x-2">
                   <Mail className="h-4 w-4 text-gray-400" />
-                  <span className="text-gray-900">{contact.email}</span>
+                  <span className="text-black">{contact.email}</span>
                 </div>
               </TableCell>
               <TableCell>
@@ -113,7 +113,7 @@ export function SubscribersTable({ contacts, onDelete, isLoading = false }: Subs
               <TableCell>
                 <div className="flex items-center space-x-2">
                   <Calendar className="h-4 w-4 text-gray-400" />
-                  <span className="text-gray-900">
+                  <span className="text-black">
                     {new Date(contact.createdAt).toLocaleDateString("en-US", {
                       year: "numeric",
                       month: "short",
@@ -125,7 +125,7 @@ export function SubscribersTable({ contacts, onDelete, isLoading = false }: Subs
               <TableCell>
                 <div className="flex items-center space-x-2">
                   <Database className="h-4 w-4 text-gray-400" />
-                  <Badge variant="outline" className="text-gray-600 border-gray-300">
+                  <Badge variant="outline" className="text-neutral-500 border-gray-300">
                     Resend
                   </Badge>
                 </div>

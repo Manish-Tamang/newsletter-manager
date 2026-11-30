@@ -14,6 +14,7 @@ import {
   moveBlock as moveBlockOp,
   removeBlock as removeBlockOp,
   reorderBlocks as reorderBlocksOp,
+  setBlockFlags,
   updateBlockData,
   updateTheme as updateThemeOp,
   type EditorState,
@@ -191,6 +192,24 @@ export function useEditorDocument({ storageKey, onChange }: UseEditorDocumentOpt
     [commit]
   )
 
+  const toggleLock = useCallback(
+    (id: string) => {
+      const block = presentRef.current.blocks.find((item) => item.id === id)
+      if (!block) return
+      commit(setBlockFlags(presentRef.current, id, { locked: !block.locked }))
+    },
+    [commit]
+  )
+
+  const toggleHidden = useCallback(
+    (id: string) => {
+      const block = presentRef.current.blocks.find((item) => item.id === id)
+      if (!block) return
+      commit(setBlockFlags(presentRef.current, id, { hidden: !block.hidden }))
+    },
+    [commit]
+  )
+
   const reorderBlocks = useCallback(
     (from: number, to: number) => {
       commit(reorderBlocksOp(presentRef.current, from, to))
@@ -253,6 +272,8 @@ export function useEditorDocument({ storageKey, onChange }: UseEditorDocumentOpt
     duplicateBlock,
     moveBlock,
     reorderBlocks,
+    toggleLock,
+    toggleHidden,
     updateTheme,
     applyPreset,
     startBlank,

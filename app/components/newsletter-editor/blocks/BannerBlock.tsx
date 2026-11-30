@@ -1,6 +1,6 @@
 "use client"
 
-import type { BannerData, BlockComponentProps } from "../core/types"
+import { cardPlaceholderBackground, type BannerData, type BlockComponentProps } from "../core/types"
 import { useEditable } from "./useEditable"
 
 export function BannerBlock({ block, onUpdate, isSelected }: BlockComponentProps<BannerData>) {
@@ -24,13 +24,20 @@ export function BannerBlock({ block, onUpdate, isSelected }: BlockComponentProps
 
   return (
     <div className="nl-banner-wrap">
-      <div className="nl-banner" style={{ backgroundColor: data.backgroundColor }}>
+      <div
+        className="nl-banner"
+        style={
+          !data.fill || data.fill === "solid"
+            ? { backgroundColor: data.backgroundColor }
+            : { background: cardPlaceholderBackground(data.fill) }
+        }
+      >
         <div className="nl-banner-copy">
           <p
             ref={eyebrow.ref}
             {...eyebrow.props}
             className="nl-banner-eyebrow"
-            style={{ color: data.titleColor, display: data.eyebrow || isSelected ? undefined : "none" }}
+            style={{ color: data.subtitleColor, display: data.eyebrow || isSelected ? undefined : "none" }}
             data-placeholder="Eyebrow"
           />
           <p ref={title.ref} {...title.props} className="nl-banner-title" style={{ color: data.titleColor }} data-placeholder="Banner title" />

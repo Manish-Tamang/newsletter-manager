@@ -21,10 +21,10 @@ export default function NewTemplatePage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-16 py-8 px-6">
+    <div className="mx-auto max-w-4xl space-y-12 px-6 pb-12 pt-8">
       <div className="space-y-4">
-        <h1 className="text-4xl font-medium tracking-tight">Create New Template</h1>
-        <p className="text-lg text-gray-600 max-w-2xl">
+        <h1 className="text-display font-medium text-black">Create New Template</h1>
+        <p className="max-w-2xl text-body text-neutral-500">
           Design a beautiful, responsive email template that you can reuse across your campaigns.
         </p>
       </div>

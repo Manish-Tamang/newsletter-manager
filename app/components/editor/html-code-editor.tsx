@@ -79,7 +79,7 @@ export function HtmlCodeEditor({ value, onChange, placeholder, className }: Html
             variant="outline"
             size="sm"
             onClick={handleFormat}
-            className={`text-xs transition-all duration-200 ${
+            className={`text-caption transition-all duration-200 ${
               isFormatted 
                 ? 'bg-green-50 border-green-200 text-green-700 hover:bg-green-100 dark:bg-green-900/20 dark:border-green-800 dark:text-green-400' 
                 : 'hover:bg-gray-50 dark:hover:bg-gray-800'
@@ -93,7 +93,7 @@ export function HtmlCodeEditor({ value, onChange, placeholder, className }: Html
             variant="outline"
             size="sm"
             onClick={toggleFullScreen}
-            className="text-xs"
+            className="text-caption"
             title={isFullScreen ? "Exit full screen" : "Enter full screen"}
           >
             {isFullScreen ? (
@@ -152,7 +152,7 @@ export function HtmlCodeEditor({ value, onChange, placeholder, className }: Html
         />
       </div>
       
-      <p className="text-sm text-gray-500 dark:text-gray-400">
+      <p className="text-meta text-neutral-500 dark:text-gray-400">
         Write your complete HTML email template. You can use variables like {"{{name}}"} which will be replaced automatically.
       </p>
     </div>

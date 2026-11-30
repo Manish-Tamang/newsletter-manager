@@ -1,0 +1,44 @@
+---
+import { blockGroups, blocks, type BlockTone } from "../../data/site";
+
+const tones: Record<BlockTone, string> = {
+  brand: "from-[#f5edff] to-[#ead9ff] text-[#7a2fe0] ring-[#9747ff]/25",
+  content: "from-[#e8f5ff] to-[#d3ebff] text-[#0a7bd1] ring-[#0d99ff]/25",
+  media: "from-[#e8f7ee] to-[#d0efdd] text-[#0f8a49] ring-[#14ae5c]/25",
+  layout: "from-[#fff6e8] to-[#ffeacc] text-[#c77a0c] ring-[#ffa629]/30",
+  footer: "from-[#ffefea] to-[#ffdcd2] text-[#d13b18] ring-[#f24822]/25",
+};
+---
+
+<section id="editor" class="frame border-t border-hairline scroll-mt-6">
+  <div class="px-6 pt-24 md:px-36 md:pt-28">
+    <h2 class="headline text-[34px] md:text-[40px]">
+      {blocks.length} blocks. <span class="text-neutral-300">One</span> rhythm.
+    </h2>
+    <p class="lede mt-5 max-w-[44rem]">
+      Each block already knows the gutter, the accent color and how much air it needs from the one above it. Headings
+      sit tight on body copy, buttons follow text, footers get a little more room.{" "}
+      <a href="/product" class="text-link underline decoration-dotted underline-offset-4">How spacing works</a>
+    </p>
+  </div>
+
+  <div class="grid gap-x-6 gap-y-10 px-6 pb-24 pt-14 sm:grid-cols-2 md:grid-cols-5 md:px-36">
+    {
+      blockGroups.map((group) => (
+        <div>
+          <p class="text-[13px] text-neutral-500">{group.label}</p>
+          <ul class="mt-4 space-y-3">
+            {group.items.map((item) => (
+              <li class="flex items-center gap-3 text-[15px] tracking-[-0.01em] text-ink">
+                <span class:list={["grid size-8 place-items-center rounded-[9px] bg-gradient-to-b ring-1 ring-inset", tones[group.tone]]}>
+                  <span class="size-2.5 rounded-[3px] bg-current opacity-80" />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>

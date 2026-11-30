@@ -53,7 +53,7 @@ export function DeleteSubscriberButton({
     return (
       <AlertDialog>
         <AlertDialogTrigger asChild>
-          <div className="relative flex cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 text-red-600">
+          <div className="relative flex cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-ui outline-none transition-colors hover:bg-accent hover:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 text-red-600">
             <Trash2 className="mr-2 h-4 w-4" />
             Delete
           </div>

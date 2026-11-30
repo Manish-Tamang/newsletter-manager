@@ -1,0 +1,52 @@
+---
+const cards = [
+  {
+    tone: "silk-rose",
+    title: "Campaigns",
+    body: "Draft, preview and send from one screen. Every send keeps its own copy of the email.",
+  },
+  {
+    tone: "silk-sky",
+    title: "Subscribers",
+    body: "Keep people in lists, see who is active, and pick who gets the next letter.",
+  },
+  {
+    tone: "silk-mint",
+    title: "Templates",
+    body: "Save a layout you like once, then start every new letter from it.",
+  },
+];
+---
+
+<section class="border-y border-hairline bg-neutral-50/70">
+  <div class="frame">
+    <div class="px-6 pb-12 pt-24 text-center md:pt-28">
+      <a href="/product" class="eyebrow-link">
+        One workspace
+        <svg class="size-3" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a>
+      <h2 class="headline mx-auto mt-5 max-w-[20ch] text-[34px] md:text-[44px]">
+        Everything a newsletter needs, in one place.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="frame">
+  <p class="mx-auto max-w-[44rem] px-6 pt-20 text-[19px] leading-[1.55] tracking-[-0.014em] text-ink">
+    Patra is not a page builder that later turns into email. You write, organise and send in the same tool, so the
+    letter you design is the letter people receive.
+  </p>
+  <div class="grid gap-6 px-6 pb-24 pt-16 md:grid-cols-3 md:px-6">
+    {
+      cards.map((card) => (
+        <article>
+          <div class:list={["aspect-[6/5] rounded-[var(--radius-card)]", card.tone]} />
+          <p class="mt-5 px-4 text-[15px] leading-6 tracking-[-0.01em] text-neutral-500">
+            <span class="font-medium text-ink">{card.title}</span>{" "}{card.body}
+          </p>
+        </article>
+      ))
+    }
+  </div>
+</section>

@@ -3,25 +3,17 @@ export const appUrl: string =
 
 export const appBaseUrl = appUrl.replace(/\/dashboard\/?$/, "");
 
-export const blocks = [
-  "Logo",
-  "Header",
-  "Heading",
-  "Text",
-  "Button",
-  "Image",
-  "Banner",
-  "Card",
-  "Callout",
-  "Columns",
-  "List",
-  "Links",
-  "Socials",
-  "Meta",
-  "Divider",
-  "Spacer",
-  "Footer",
+export type BlockTone = "brand" | "content" | "media" | "layout" | "footer";
+
+export const blockGroups: { label: string; tone: BlockTone; items: string[] }[] = [
+  { label: "Brand", tone: "brand", items: ["Logo", "Masthead"] },
+  { label: "Content", tone: "content", items: ["Heading", "Text", "List", "Button", "Callout", "Meta"] },
+  { label: "Media", tone: "media", items: ["Image", "Banner", "Card"] },
+  { label: "Layout", tone: "layout", items: ["Columns", "Divider", "Spacer"] },
+  { label: "Footer", tone: "footer", items: ["Links", "Socials", "Footer"] },
 ];
+
+export const blocks = blockGroups.flatMap((group) => group.items);
 
 export const features = [
   {

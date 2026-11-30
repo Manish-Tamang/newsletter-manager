@@ -1,7 +1,7 @@
 "use client"
 
 import type { ImageData } from "../../core/types"
-import { AlignField, Field, Section, Segmented, TextField } from "../controls"
+import { AlignField, Field, Section, Segmented, TextField, ImageUploadField } from "../controls"
 import type { BlockSettingsProps } from "./types"
 
 export function ImageSettings({ block, onUpdate }: BlockSettingsProps<ImageData>) {
@@ -9,14 +9,7 @@ export function ImageSettings({ block, onUpdate }: BlockSettingsProps<ImageData>
   return (
     <>
       <Section title="Source">
-        <TextField
-          label="Image URL"
-          type="url"
-          value={data.src}
-          placeholder="https://example.com/image.jpg"
-          onChange={(src) => onUpdate({ src: src.trim() }, { typing: true })}
-          hint="Use a publicly hosted image. Inline data is stripped on send."
-        />
+        <ImageUploadField value={data.src} alt={data.alt} onChange={(src) => onUpdate({ src })} />
         <TextField
           label="Alt text"
           value={data.alt}

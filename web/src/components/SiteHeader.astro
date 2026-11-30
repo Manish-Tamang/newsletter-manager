@@ -1,45 +1,22 @@
 ---
 import { appUrl } from "../data/site";
 
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
-
 const links = [
   { label: "Product", href: "/product" },
+  { label: "Editor", href: "/#editor" },
   { label: "Templates", href: "/#templates" },
+  { label: "Delivery", href: "/#delivery" },
 ];
 ---
 
-<header class="page-gutter sticky top-0 z-20 bg-white/85 backdrop-blur-md">
-  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-    <a href="/" class="group flex items-center gap-2" aria-label="Gaida home">
-      <img
-        src="/logo.png"
-        alt=""
-        width="30"
-        height="30"
-        class="h-[30px] w-[30px] transition-transform duration-300 group-hover:-rotate-6"
-      />
-      <span class="font-providence text-[26px] leading-none tracking-tight text-ink">Gaida</span>
-    </a>
+<header class="absolute inset-x-3 top-3 z-20 md:inset-x-4 md:top-4">
+  <div class="flex h-[68px] items-center justify-between px-5 md:px-6">
+    <a href="/" class="text-[22px] font-semibold tracking-[-0.04em] text-ink" aria-label="Patra home">Patra</a>
 
-    <nav class="flex items-center gap-4 text-[15px] sm:gap-7">
-      {
-        links.map((link) => (
-          <a
-            href={link.href}
-            class:list={[
-              "hidden transition-colors hover:text-ink sm:inline",
-              path === link.href ? "highlight text-ink" : "text-ink/60",
-            ]}
-          >
-            {link.label}
-          </a>
-        ))
-      }
-      <a href="/product" class:list={["transition-colors hover:text-ink sm:hidden", path === "/product" ? "text-ink" : "text-ink/60"]}>
-        Product
-      </a>
-      <a href={appUrl} class="sketch-pill">Open app</a>
+    <nav class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-10 text-[15px] font-medium tracking-[-0.01em] md:flex">
+      {links.map((link) => <a href={link.href} class="text-ink/85 transition-colors hover:text-ink">{link.label}</a>)}
     </nav>
+
+    <a href={appUrl} class="btn-ink h-9 rounded-[11px] px-3.5 text-[15px]">Open app</a>
   </div>
 </header>

@@ -1,13 +1,16 @@
 "use client"
 
 import type { ListData } from "../../core/types"
-import { AlignField, ColorField, Field, Section, Segmented } from "../controls"
+import { AlignField, ColorField, Field, Section, Segmented, TypographyFields } from "../controls"
 import type { BlockSettingsProps } from "./types"
 
 export function ListSettings({ block, onUpdate, theme }: BlockSettingsProps<ListData>) {
   const data = block.data
   return (
     <>
+      <Section title="Typography">
+        <TypographyFields data={data} theme={theme} onUpdate={onUpdate} />
+      </Section>
       <Section title="Style">
         <Field label="Markers">
           <Segmented
@@ -25,7 +28,7 @@ export function ListSettings({ block, onUpdate, theme }: BlockSettingsProps<List
         <ColorField
           label="Marker"
           value={data.markerColor}
-          fallback={theme.linkColor}
+          fallback={theme.mutedColor}
           onChange={(markerColor) => onUpdate({ markerColor })}
         />
       </Section>

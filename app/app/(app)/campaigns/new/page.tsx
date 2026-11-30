@@ -147,7 +147,7 @@ export default function NewCampaignPage() {
   const currentPreview = getFinalContent()
 
   return (
-    <div className="max-w-4xl mx-auto space-y-16 py-8 px-6">
+    <div className="mx-auto max-w-4xl space-y-12 px-6 pb-12 pt-8">
       <NewCampaignHeader
         onSend={handleSendCampaign}
         disabled={isLoading || !title || !subject || !currentPreview || contacts.filter((c) => !c.unsubscribed).length === 0}
@@ -156,38 +156,38 @@ export default function NewCampaignPage() {
 
       <CampaignErrorAlert error={error || undefined} onClear={clearError} />
 
-      <div className="space-y-8">
-        <div>
-          <h2 className="text-sm font-medium text-gray-400 uppercase tracking-wider">CREATE EMAIL</h2>
-          <p className="text-gray-600 mt-2">Build your newsletter from scratch using the visual builder. No template required.</p>
+      <div className="space-y-4">
+        <div className="space-y-1">
+          <h2 className="eyebrow">Create email</h2>
+          <p className="text-meta text-neutral-500">Build your newsletter in the visual builder. No template required.</p>
         </div>
 
-        <Tabs defaultValue="content" className="space-y-8">
-          <TabsList className="grid w-full grid-cols-3 max-w-md bg-transparent p-0 h-auto">
+        <Tabs defaultValue="content" className="space-y-6">
+          <TabsList>
             <TabsTrigger
               value="content"
-              className="flex items-center gap-2 px-4 py-3 border border-gray-200 rounded-lg data-[state=active]:border-black data-[state=active]:bg-black data-[state=active]:text-white bg-white"
+              className="gap-1.5"
             >
-              <FileText className="h-4 w-4" />
+              <FileText className="size-3.5" />
               Builder
             </TabsTrigger>
             <TabsTrigger
               value="campaign"
-              className="flex items-center gap-2 px-4 py-3 border border-gray-200 rounded-lg data-[state=active]:border-black data-[state=active]:bg-black data-[state=active]:text-white bg-white ml-2"
+              className="gap-1.5"
             >
-              <MdCampaign className="h-6 w-6" />
+              <MdCampaign className="size-3.5" />
               Send
             </TabsTrigger>
             <TabsTrigger
               value="archive"
-              className="flex items-center gap-2 px-4 py-3 border border-gray-200 rounded-lg data-[state=active]:border-black data-[state=active]:bg-black data-[state=active]:text-white bg-white ml-2"
+              className="gap-1.5"
             >
-              <Archive className="h-4 w-4" />
+              <Archive className="size-3.5" />
               Settings
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="content" className="mt-8">
+          <TabsContent value="content" className="mt-0">
             <ContentEditor
               ref={contentEditorRef}
               useRawHtml={useRawHtml}
@@ -200,7 +200,7 @@ export default function NewCampaignPage() {
             />
           </TabsContent>
 
-          <TabsContent value="campaign" className="mt-8">
+          <TabsContent value="campaign" className="mt-0">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
               <div className="lg:col-span-2">
                 <CampaignForm
@@ -219,22 +219,22 @@ export default function NewCampaignPage() {
                 />
                 <div className="pt-8 border-t border-gray-100">
                   <div className="space-y-2">
-                    <div className="text-sm font-medium">Campaign Status</div>
-                    <div className="text-sm text-gray-500">Draft - Not sent</div>
+                    <div className="text-ui font-medium">Campaign Status</div>
+                    <div className="text-meta text-neutral-500">Draft - Not sent</div>
                   </div>
                 </div>
               </div>
             </div>
           </TabsContent>
 
-          <TabsContent value="archive" className="mt-8">
+          <TabsContent value="archive" className="mt-0">
             <SettingsPanel />
           </TabsContent>
         </Tabs>
       </div>
 
       <div className="pt-8 border-t border-gray-100">
-        <div className="text-sm text-gray-500">
+        <div className="text-meta text-neutral-500">
           Auto-saved:{" "}
           {new Date().toLocaleTimeString("en-US", {
             hour: "2-digit",

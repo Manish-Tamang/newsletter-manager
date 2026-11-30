@@ -3,11 +3,11 @@
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
-import { Badge } from "@/components/ui/badge"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { ArrowUpRight, CheckCircle, AlertCircle, Mail, Settings, Key, Globe } from "lucide-react"
+import type React from "react"
+import { AlertCircle } from "lucide-react"
+import { ListCard, Meta, Page, PageFooter, PageHeader, Section, StatusChip } from "@/components/layout/page"
 import { useToast } from "@/hooks/use-toast"
 
 export default function SettingsPage() {
@@ -63,237 +63,154 @@ export default function SettingsPage() {
     setIsLoading(false)
   }
 
-  const getApiStatusBadge = () => {
-    switch (apiStatus) {
-      case "checking":
-        return <Badge variant="secondary">Checking...</Badge>
-      case "connected":
-        return <Badge variant="default" className="bg-green-100 text-green-800">Connected</Badge>
-      case "error":
-        return <Badge variant="destructive">Error</Badge>
-      default:
-        return <Badge variant="secondary">Unknown</Badge>
-    }
+  const statusLabel: Record<string, string> = {
+    checking: "Checking",
+    connected: "Connected",
+    error: "Error",
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-16 py-8 px-6">
-      {/* Header */}
-      <div className="space-y-4">
-        <h1 className="text-4xl font-medium tracking-tight">Settings</h1>
-        <p className="text-lg text-gray-600 max-w-2xl">
-          Configure your newsletter application settings, email delivery, and privacy options to optimize your
-          campaigns.
-        </p>
-
-        <div className="flex items-center gap-4 pt-4">
-          <Button
-            onClick={handleSaveSettings}
-            disabled={isLoading}
-            className="bg-black text-white hover:bg-gray-800 rounded-full px-6"
-          >
-            {isLoading ? "Saving..." : "Save Settings"}
-            <ArrowUpRight className="ml-2 h-4 w-4" />
-          </Button>
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span className="text-sm text-gray-600">
-              {apiStatus === "connected" ? "All systems operational" : "Checking status..."}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* API Configuration */}
-      <div className="space-y-8">
-        <h2 className="text-sm font-medium text-gray-400 uppercase tracking-wider">API CONFIGURATION</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="space-y-6">
-            <div className="space-y-2">
-              <Label htmlFor="apiKey" className="text-sm font-medium">
-                Resend API Key
-              </Label>
-              <Input
-                id="apiKey"
-                type="password"
-                placeholder="re_123456789..."
-                value={apiKey}
-                onChange={(e) => setApiKey(e.target.value)}
-                className="border-0 bg-gray-50 focus-visible:ring-0 focus-visible:ring-offset-0"
-              />
-              <p className="text-sm text-gray-500">
-                Get your API key from{" "}
-                <a
-                  href="https://resend.com/api-keys"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline"
-                >
-                  Resend.com
-                </a>
-              </p>
-            </div>
-
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-medium">API Status</span>
-              {getApiStatusBadge()}
-            </div>
-
-            <Button
-              variant="outline"
-              onClick={checkApiStatus}
-              disabled={apiStatus === "checking"}
-              className="rounded-full"
-            >
-              {apiStatus === "checking" ? "Checking..." : "Test Connection"}
+    <Page>
+      <PageHeader
+        title="Settings"
+        description="Email delivery, sender details and workspace preferences."
+        actions={
+          <>
+            <Button onClick={handleSaveSettings} disabled={isLoading}>
+              {isLoading ? "Saving…" : "Save settings"}
             </Button>
-          </div>
+            <Meta tone={apiStatus === "connected" ? "sky" : "neutral"}>
+              {apiStatus === "connected"
+                ? "All systems operational"
+                : apiStatus === "error"
+                  ? "Resend is not connected"
+                  : "Checking status…"}
+            </Meta>
+          </>
+        }
+      />
 
-          <div className="space-y-6">
-            {apiStatus === "error" && (
-              <Alert variant="destructive">
-                <AlertCircle className="h-4 w-4" />
-                <AlertDescription>
-                  Unable to connect to Resend API. Please check your API key and try again.
-                </AlertDescription>
-              </Alert>
-            )}
+      <Section label="API configuration">
+        <ListCard>
+          <SettingRow
+            title="Resend API key"
+            description={
+              <>
+                Get your key from{" "}
+                <a href="https://resend.com/api-keys" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline">
+                  Resend
+                </a>
+                .
+              </>
+            }
+          >
+            <Input
+              id="apiKey"
+              type="password"
+              placeholder="re_123456789…"
+              value={apiKey}
+              onChange={(e) => setApiKey(e.target.value)}
+              className="w-64"
+            />
+          </SettingRow>
+          <SettingRow title="API status" description="Sends a test request to Resend.">
+            <StatusChip status={apiStatus ? statusLabel[apiStatus] : "Unknown"} />
+            <Button variant="outline" size="sm" onClick={checkApiStatus} disabled={apiStatus === "checking"}>
+              {apiStatus === "checking" ? "Checking…" : "Test connection"}
+            </Button>
+          </SettingRow>
+        </ListCard>
 
-            {apiStatus === "connected" && (
-              <div className="p-6 bg-green-50 rounded-lg border border-green-200">
-                <div className="flex items-center gap-3">
-                  <CheckCircle className="h-5 w-5 text-green-600" />
-                  <div>
-                    <div className="font-medium text-green-900">API Connection Active</div>
-                    <div className="text-sm text-green-700">Successfully connected to Resend API</div>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
+        {apiStatus === "error" && (
+          <Alert variant="destructive">
+            <AlertCircle className="h-4 w-4" />
+            <AlertDescription>Couldn’t connect to the Resend API. Check your API key and try again.</AlertDescription>
+          </Alert>
+        )}
+      </Section>
 
-      {/* Email Configuration */}
-      <div className="space-y-8">
-        <h2 className="text-sm font-medium text-gray-400 uppercase tracking-wider">EMAIL CONFIGURATION</h2>
+      <Section label="Email configuration">
+        <ListCard>
+          <SettingRow title="From address" description="Shown as the sender of your newsletters.">
+            <Input
+              id="fromEmail"
+              type="email"
+              placeholder="newsletter@example.com"
+              value={fromEmail}
+              onChange={(e) => setFromEmail(e.target.value)}
+              className="w-64"
+            />
+          </SettingRow>
+          <SettingRow title="Reply-to address" description="Where replies are sent.">
+            <Input
+              id="replyToEmail"
+              type="email"
+              placeholder="support@example.com"
+              value={replyToEmail}
+              onChange={(e) => setReplyToEmail(e.target.value)}
+              className="w-64"
+            />
+          </SettingRow>
+        </ListCard>
+      </Section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="space-y-6">
-            <div className="space-y-2">
-              <Label htmlFor="fromEmail" className="text-sm font-medium">
-                From Email Address
-              </Label>
-              <Input
-                id="fromEmail"
-                type="email"
-                placeholder="newsletter@manishtamang.com"
-                value={fromEmail}
-                onChange={(e) => setFromEmail(e.target.value)}
-                className="border-0 bg-gray-50 focus-visible:ring-0 focus-visible:ring-offset-0"
-              />
-              <p className="text-sm text-gray-500">
-                This email will appear as the sender of your newsletters
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-6">
-            <div className="space-y-2">
-              <Label htmlFor="replyToEmail" className="text-sm font-medium">
-                Reply-To Email Address
-              </Label>
-              <Input
-                id="replyToEmail"
-                type="email"
-                placeholder="support@manishtamang.com"
-                value={replyToEmail}
-                onChange={(e) => setReplyToEmail(e.target.value)}
-                className="border-0 bg-gray-50 focus-visible:ring-0 focus-visible:ring-offset-0"
-              />
-              <p className="text-sm text-gray-500">Where replies will be sent</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* General Settings */}
-      <div className="space-y-8">
-        <h2 className="text-sm font-medium text-gray-400 uppercase tracking-wider">GENERAL SETTINGS</h2>
-
-        <div className="space-y-8">
-          <div className="flex items-center justify-between py-4">
-            <div className="space-y-1">
-              <div className="font-medium">Email Notifications</div>
-              <div className="text-sm text-gray-500">Receive notifications about campaign performance</div>
-            </div>
+      <Section label="General">
+        <ListCard>
+          <SettingRow title="Email notifications" description="Get notified about campaign performance.">
             <Switch defaultChecked />
-          </div>
-
-          <div className="flex items-center justify-between py-4">
-            <div className="space-y-1">
-              <div className="font-medium">Auto-save Drafts</div>
-              <div className="text-sm text-gray-500">Automatically save campaign drafts</div>
-            </div>
+          </SettingRow>
+          <SettingRow title="Auto-save drafts" description="Save campaign drafts as you write.">
             <Switch defaultChecked />
-          </div>
-
-          <div className="flex items-center justify-between py-4">
-            <div className="space-y-1">
-              <div className="font-medium">Analytics Tracking</div>
-              <div className="text-sm text-gray-500">Track email opens and clicks</div>
-            </div>
+          </SettingRow>
+          <SettingRow title="Analytics tracking" description="Track email opens and clicks.">
             <Switch defaultChecked />
-          </div>
-        </div>
+          </SettingRow>
+        </ListCard>
+      </Section>
+
+      <Section label="Domain">
+        <ListCard>
+          <SettingRow
+            title="Domain status"
+            description={
+              <>
+                Set up your domain in the{" "}
+                <a href="https://resend.com/domains" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline">
+                  Resend dashboard
+                </a>{" "}
+                to improve deliverability.
+              </>
+            }
+          >
+            <StatusChip status="Not configured" />
+            <Button variant="outline" size="sm">
+              Configure domain
+            </Button>
+          </SettingRow>
+        </ListCard>
+      </Section>
+
+      <PageFooter />
+    </Page>
+  )
+}
+
+function SettingRow({
+  title,
+  description,
+  children,
+}: {
+  title: string
+  description?: React.ReactNode
+  children: React.ReactNode
+}) {
+  return (
+    <div className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <div className="min-w-0 space-y-1">
+        <div className="text-body text-black">{title}</div>
+        {description && <div className="text-meta text-neutral-500">{description}</div>}
       </div>
-
-      {/* Domain Settings */}
-      <div className="space-y-8">
-        <h2 className="text-sm font-medium text-gray-400 uppercase tracking-wider">DOMAIN SETTINGS</h2>
-
-        <div className="space-y-6">
-          <div className="space-y-2">
-            <Label className="text-sm font-medium">Domain Status</Label>
-            <div className="flex items-center gap-2">
-              <Badge variant="secondary">Not configured</Badge>
-              <span className="text-sm text-gray-500">
-                Configure your domain in Resend dashboard
-              </span>
-            </div>
-          </div>
-
-          <Button variant="outline" className="rounded-full">
-            Configure Domain
-          </Button>
-
-          <p className="text-sm text-gray-500">
-            Configure your domain in the{" "}
-            <a
-              href="https://resend.com/domains"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 hover:underline"
-            >
-              Resend dashboard
-            </a>{" "}
-            to improve deliverability.
-          </p>
-        </div>
-      </div>
-
-      {/* Footer */}
-      <div className="pt-8 border-t border-gray-100">
-        <div className="text-sm text-gray-500">
-          Last updated:{" "}
-          {new Date().toLocaleTimeString("en-US", {
-            hour: "2-digit",
-            minute: "2-digit",
-            timeZoneName: "short",
-          })}
-        </div>
-      </div>
+      <div className="flex shrink-0 items-center gap-3">{children}</div>
     </div>
   )
 }
