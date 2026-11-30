@@ -23,7 +23,7 @@ export function TextField({
   multiline?: boolean
 }) {
   return (
-    <Field label={label} hint={hint} trailing={trailing}>
+    <Field label={label} hint={hint} trailing={trailing} stacked={multiline}>
       {multiline ? (
         <textarea
           className="nl-input nl-textarea"
